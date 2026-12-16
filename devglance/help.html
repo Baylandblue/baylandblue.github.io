@@ -119,8 +119,12 @@ is usually on its side. Try again later.</p>
       on a store start out hidden. With many apps, the older ones can take a few updates to
       appear.</li>
   <li><strong>An ad app's earnings are missing:</strong> open Settings, then Link ad apps. Devglance
-      links an ad app to your store app when their ids or names match. Choose the app yourself where
-      they don't.</li>
+      links an ad app to your store app when their ids or names match. Where they don't, it's under
+      Needs linking: tap it and choose the app.</li>
+  <li><strong>An ad unit is missing:</strong> Devglance gets the list from AdMob and LevelPlay at each
+      update. Unity Ads and AppLovin don't give one, so an ad unit of theirs may only appear with its
+      first ad. To count one for another app, open that app under Link ad apps and choose Add an ad app or
+      ad unit.</li>
   <li><strong>The Android and iOS versions show as two apps:</strong> their ids differ. Open one of
       them and join it with the other. You can undo this.</li>
 </ul>
@@ -169,8 +173,8 @@ in each network as well as in the mediator.</p>
 
 <h3 id="adunits">Should mediated and direct ads have their own ad units?</h3>
 <p>Yes. If one ad unit is used both through a mediator and directly, nobody can tell its ads apart, and
-some may be left out when the mediator's figures count. If Devglance has an ad unit wrong, change it
-in Settings, under Mediated ads.</p>
+some may be left out when the mediator's figures count. If Devglance has an ad unit wrong, open
+Settings, then Link ad apps, and tap the app, the ad service and the ad unit to change it.</p>
 
 <h3 id="late">Why are the latest days empty?</h3>
 <p>The service hasn't reported them yet. Google Play's installs are usually 3 to 7 days behind, and
