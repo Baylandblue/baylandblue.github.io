@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devglance: App Revenue Tracker for Google Play, App Store and AdMob</title>
+<meta name="description" content="See your app earnings, installs, reviews and release status from Google Play, App Store Connect, AdMob, Unity Ads and LevelPlay in one place. Coming soon to Android.">
+<link rel="canonical" href="https://baylandblue.com/devglance/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Devglance: App Revenue Tracker">
+<meta property="og:description" content="Your app earnings, installs, reviews and release status in one place. Coming soon to Android.">
+<meta property="og:url" content="https://baylandblue.com/devglance/">
+<meta property="og:image" content="https://baylandblue.com/devglance/images/feature_graphic.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/app_icon.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Devglance: App Revenue Tracker",
+  "operatingSystem": "Android",
+  "applicationCategory": "BusinessApplication",
+  "description": "See your app earnings, installs, reviews and release status from Google Play, App Store Connect, AdMob, Unity Ads and LevelPlay in one place.",
+  "url": "https://baylandblue.com/devglance/",
+  "image": "https://baylandblue.com/devglance/images/app_icon.png",
+  "publisher": { "@type": "Organization", "name": "Bayland Blue LLC", "url": "https://baylandblue.com/" }
+}
+</script>
+<style>
+  /* Devglance's own palette: the app's navy and blue. */
+  :root {
+    --bg: #f5f7fc;
+    --text: #17223a;
+    --muted: #57657f;
+    --accent: #1f5fb0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a101c;
+      --text: #eef2fa;
+      --muted: #a1aec8;
+      --accent: #6caaf2;
+    }
+  }
+  /* In dark mode the screenshots are the page's color, so they need an edge. */
+  .shots img, .banner { box-sizing: border-box; border: 1px solid color-mix(in srgb, var(--muted) 35%, transparent); }
+  .hero .tag { margin-left: 0; font-size: 0.95em; padding: 4px 14px; }
+</style>
+</head>
+<body>
+<main>
+<p class="crumb"><a href="../"><img src="../images/bayland_blue_icon_48.png" alt="" width="24" height="24">Bayland Blue LLC</a></p>
+
+<div class="hero">
+  <img src="images/app_icon.png" alt="Devglance app icon" width="112" height="112">
+  <div>
+    <h1>Devglance: App Revenue Tracker</h1>
+    <p class="meta">Your app earnings, installs, reviews and release status in one place.</p>
+    <p><span class="tag">Coming soon to Android</span></p>
+  </div>
+</div>
+
+<img class="banner" src="images/feature_graphic.png" alt="Devglance: your app earnings, installs, reviews and release status in one place. Two phones show total earnings and ad revenue by network." width="1024" height="500">
+
+<p>Checking how your apps are doing can mean opening Play Console, App Store Connect, AdMob, Unity
+and LevelPlay one after another. Devglance is a phone app for developers that reads them all and
+shows the answer on one screen: what you earned, what changed, and what needs you.</p>
+
+<div class="shots">
+  <img src="images/screenshot_1.png" alt="The Home screen: total earnings with a chart, and figures for ad revenue, sales, impressions and eCPM" width="1080" height="1920" loading="lazy">
+  <img src="images/screenshot_2.png" alt="The Apps screen: each app's installs and earnings, and its status on Google Play and the App Store" width="1080" height="1920" loading="lazy">
+  <img src="images/screenshot_3.png" alt="The Earnings screen: daily ad revenue stacked by network, then each network's share" width="1080" height="1920" loading="lazy">
+  <img src="images/screenshot_4.png" alt="The Reviews screen: reviews from both stores in one list, each with a Reply button" width="1080" height="1920" loading="lazy">
+  <img src="images/screenshot_5.png" alt="One app's page: its earnings, sales and impressions" width="1080" height="1920" loading="lazy">
+</div>
+<p class="meta">The apps and figures in these pictures are made up.</p>
+
+<h2>What it does</h2>
+<ul>
+  <li><strong>Earnings in one total:</strong> ad revenue and store sales together, for today, the
+      last 7, 28 or 90 days, or any dates you pick, compared with the period before</li>
+  <li><strong>Each ad counted once:</strong> when AdMob or Unity Ads runs through LevelPlay
+      mediation, two dashboards report the same money. Devglance doesn't add it up twice</li>
+  <li><strong>Ad revenue by network, app and store</strong>, with impressions and eCPM</li>
+  <li><strong>Release status:</strong> see what's in review, rejected, ready to publish or live on
+      each store</li>
+  <li><strong>Reviews from both stores</strong> in one list. Filter them, and reply from the app</li>
+  <li><strong>Installs</strong> per app and per day</li>
+  <li><strong>Notifications</strong> for new reviews, sales and status changes, if you want them</li>
+  <li><strong>A home-screen widget</strong> with your earnings for the last 28 days</li>
+  <li><strong>Android and iOS versions joined:</strong> the same app on both stores shows as one</li>
+</ul>
+
+<h2>The services it reads</h2>
+<ul>
+  <li><strong>Stores:</strong> Google Play and App Store Connect</li>
+  <li><strong>Ads:</strong> AdMob, Unity Ads and LevelPlay</li>
+</ul>
+<p>Connect only the ones you use. Any one of them is enough to start, and you can look around with
+sample data before you connect anything.</p>
+
+<h2>Your figures stay on your phone</h2>
+<p>Devglance has no accounts of its own, and Bayland Blue LLC runs no server for it. The app talks
+directly to the services you connect, and keeps your keys in your phone's encrypted storage. We
+never receive your keys, earnings or reviews. There are no ads and no analytics.</p>
+<p>It only reads from your accounts. The one exception is a reply to a review, which is sent only
+when you write it and confirm.</p>
+
+<h2>Why it asks to sign in with Google</h2>
+<p>Each permission is asked for only when you turn on the feature that needs it:</p>
+<ul>
+  <li><strong>Google Play:</strong> to list your apps, show their release status and reviews, and
+      send the replies you write. Google has no read-only choice for this one, so its screen says the
+      app can manage your apps</li>
+  <li><strong>Play's report files in Google Cloud Storage:</strong> to show your installs, sales,
+      average ratings and older reviews. This is read-only and optional</li>
+  <li><strong>AdMob:</strong> to show your ad revenue and impressions. This is read-only</li>
+  <li><strong>Google Drive:</strong> to back up your settings, if you turn that on, to a private
+      folder that only Devglance can open. It can't see your other files</li>
+</ul>
+<p>See the <a href="privacy.html">privacy policy</a> for the details.</p>
+
+<h2>Good to know</h2>
+<p>Figures arrive when each service publishes them. Google Play's installs, for example, can be
+several days behind, and Devglance says how far each figure goes. It's made by Bayland Blue LLC, and
+isn't affiliated with or endorsed by Google, Apple or Unity.</p>
+
+<h2>Support</h2>
+<p>Questions or feedback:
+<a href="mailto:support@baylandblue.com?subject=Devglance">support@baylandblue.com</a></p>
+<p><a href="privacy.html">Privacy policy</a> · <a href="../terms.html">Terms of service</a></p>
+</main>
+</body>
+</html>
