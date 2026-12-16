@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devglance – Help: Troubleshooting and FAQ</title>
+<meta name="description" content="Fix a connection to Google Play, App Store Connect, AdMob, Unity Ads, LevelPlay or AppLovin in Devglance, and find out why its figures can differ from a dashboard.">
+<link rel="canonical" href="https://baylandblue.com/devglance/help.html">
+<link rel="icon" href="../images/bayland_blue_icon_48.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* Devglance opens this page at one of these, so it must be clear where the answer starts. */
+  h2, h3 { scroll-margin-top: 16px; }
+  h2 { font-size: 1.5em; margin-top: 2em; }
+  h3 { font-size: 1.1em; margin-top: 1.6em; }
+  :target { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+</style>
+</head>
+<body>
+<!-- The app links to #play, #ios, #levelplay, #applovin, #unity and #admob. Keep these ids. -->
+<main>
+<p class="crumb"><a href="./"><img src="images/app_icon.png" alt="" width="24" height="24">Devglance</a></p>
+<h1>Devglance – Help</h1>
+
+<ul>
+  <li><a href="#troubleshooting">Troubleshooting</a>: <a href="#play">Google Play</a> ·
+      <a href="#ios">App Store Connect</a> · <a href="#admob">AdMob</a> ·
+      <a href="#levelplay">LevelPlay</a> · <a href="#unity">Unity Ads</a> ·
+      <a href="#applovin">AppLovin and MAX</a> · <a href="#missing">Missing apps or earnings</a> ·
+      <a href="#notifications">Notifications and widget</a></li>
+  <li><a href="#faq">Questions about the figures</a>: <a href="#differs">Different from a
+      dashboard</a> · <a href="#mediated">Mediated ads</a> · <a href="#late">Late figures</a></li>
+  <li><a href="#privacy">Keys, privacy and backup</a></li>
+  <li><a href="#contact">Still stuck?</a></li>
+</ul>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p>Start in Settings. A service marked "Some data is missing" has a problem: open it to read what
+went wrong, and choose Update now to try again. One service's problem doesn't stop the others, and
+the figures you already have stay.</p>
+<p>If the message says a service "had a problem" with a number, or didn't answer in time, the fault
+is usually on its side. Try again later.</p>
+
+<h3 id="play">Google Play</h3>
+<ul>
+  <li><strong>"This Google account can't read your apps":</strong> sign in with the account you use
+      for Play Console. Google shows its permissions unticked, so tick Select all before you
+      continue.</li>
+  <li><strong>No installs or sales:</strong> they need a second step. Open Google Play in Settings,
+      choose Add installs and sales, and paste your Cloud Storage URI. You find it in Play Console
+      under Download reports, then Statistics.</li>
+  <li><strong>"Google hasn't verified this app":</strong> choose the link that starts with Go to.
+      It may be under Advanced.</li>
+  <li><strong>"This Google account can't open the install reports" or "Google didn't open the sales
+      reports":</strong> someone who was invited to a developer account needs two permissions there:
+      "View app information and download bulk reports" and "View financial data, orders, and
+      cancellation survey responses". New ones can take up to 24 hours to work.</li>
+  <li><strong>"The key works, but it sees no apps":</strong> for a service account, tick the
+      permissions on the Account permissions tab in Play Console, not under App permissions.</li>
+  <li><strong>"Turn on the three Google Play APIs":</strong> for a service account, turn on Google
+      Play Android Developer, Google Play Developer Reporting and Cloud Storage in the Google Cloud
+      project the key belongs to. Then wait a few minutes.</li>
+  <li><strong>A release status looks old:</strong> Google limits how often apps may ask, so
+      Devglance doesn't ask about every app each time. Update now in Google Play's settings asks
+      again.</li>
+</ul>
+
+<h3 id="ios">App Store Connect</h3>
+<ul>
+  <li><strong>"Apple didn't accept this key":</strong> check the Key ID and the Issuer ID, and that
+      the .p8 file belongs to that Key ID. It must be a team key, not an individual one.</li>
+  <li><strong>"This key isn't allowed to read that":</strong> the key needs the roles Sales and
+      Reports, and Customer Support.</li>
+  <li><strong>"Check the vendor number":</strong> it's in App Store Connect under Payments and
+      Financial Reports. If there is one under your own name and one under your company's, use the
+      company's.</li>
+  <li><strong>You lost the .p8 file:</strong> Apple lets you download it only once. Create a new key,
+      and revoke the old one.</li>
+</ul>
+
+<h3 id="admob">AdMob</h3>
+<ul>
+  <li><strong>"This Google account has no AdMob account":</strong> sign in with the Google account
+      that owns it.</li>
+  <li><strong>"Google sign-in has ended":</strong> this can happen when you remove the app's access
+      in your Google account, or take the account off your phone. Open AdMob in Settings and sign in again. The same goes for Google
+      Play.</li>
+  <li><strong>"Google hasn't verified this app":</strong> choose the link that starts with Go to. It
+      may be under Advanced.</li>
+</ul>
+
+<h3 id="levelplay">LevelPlay</h3>
+<ul>
+  <li><strong>"LevelPlay didn't accept these keys":</strong> copy both the Secret Key and the Refresh
+      Token again from My Account.</li>
+  <li><strong>Its figures differ from AdMob's or Unity's:</strong> see
+      <a href="#mediated">mediated ads</a>.</li>
+</ul>
+
+<h3 id="unity">Unity Ads</h3>
+<ul>
+  <li><strong>"Unity didn't accept the API key or the organization ID":</strong> the key must be the one
+      under Monetization Stats API Access (Monetization, then Settings, then API management). Other
+      Unity keys don't work. The ID is your organization's core ID, not a game or project ID.</li>
+</ul>
+
+<h3 id="applovin">AppLovin and MAX</h3>
+<ul>
+  <li><strong>"AppLovin didn't accept the Report Key":</strong> in AppLovin, open Account, then
+      General, then Keys, and copy the Report Key. The SDK key on the same page doesn't work. One
+      Report Key covers both AppLovin and MAX.</li>
+  <li><strong>Earlier earnings are missing:</strong> AppLovin only gives out the last 45 days.
+      Devglance keeps them from the day you connect, so your history grows.</li>
+</ul>
+
+<h3 id="missing">Missing apps or earnings</h3>
+<ul>
+  <li><strong>An app isn't shown:</strong> look in Settings under Manage apps. Apps that are no longer
+      on a store start out hidden. With many apps, the older ones can take a few updates to
+      appear.</li>
+  <li><strong>An ad app's earnings are missing:</strong> open Settings, then Link ad apps. Devglance
+      links an ad app to your store app when their ids or names match. Choose the app yourself where
+      they don't.</li>
+  <li><strong>The Android and iOS versions show as two apps:</strong> their ids differ. Open one of
+      them and join it with the other. You can undo this.</li>
+</ul>
+
+<h3 id="notifications">Notifications and widget</h3>
+<ul>
+  <li><strong>They come late:</strong> Devglance checks about every 4 hours while it's closed, and
+      Android may wait longer to save battery.</li>
+  <li><strong>They don't come at all:</strong> check that notifications for Devglance are allowed in
+      your phone's settings, and that its battery use isn't restricted there. Force-stopping an app
+      also stops its checks until you open it again.</li>
+  <li><strong>The widget shows sample data:</strong> that ends once you connect a service.</li>
+</ul>
+
+<h2 id="faq">Questions about the figures</h2>
+
+<h3 id="differs">Why is a figure different from the dashboard?</h3>
+<ul>
+  <li><strong>The days differ.</strong> LevelPlay, Unity and AppLovin start their day at midnight UTC,
+      both stores use Pacific Time, and AdMob uses your account's time zone. Devglance keeps each
+      service's own days. Also check that both show the same dates: Devglance's 7, 28 and 90 days end
+      yesterday.</li>
+  <li><strong>Estimates change.</strong> Ad services correct their recent days, and Devglance reads the
+      last 14 days again at each update.</li>
+  <li><strong>Sales are what you're paid</strong>, after the store's share. For Google Play this is an
+      estimate until Google's monthly earnings report.</li>
+  <li><strong>Currencies:</strong> amounts are converted at the day's rate, which can differ from the
+      store's.</li>
+  <li><strong>Hidden apps</strong> aren't in the totals.</li>
+</ul>
+<p>At the bottom of the Earnings tab, "What each dashboard shows" has each ad service's own total for
+the apps you show. Compare that one with the dashboard. It appears when services overlap.</p>
+
+<h3 id="mediated">What are mediated ads, and whose figures count?</h3>
+<p>A mediator, such as LevelPlay, MAX or AdMob mediation, chooses which network shows each ad. Both the
+mediator and the network then report the same money. Devglance counts each ad once.</p>
+<p>It uses the networks' own figures, because the network is the one that pays you. The mediator fills
+in for networks you haven't connected, or that haven't reported yet. In Settings, under Mediated ads,
+you can use the mediator's figures instead.</p>
+
+<h3 id="overstated">Why does the mediator show more than the network?</h3>
+<p>A small difference is normal: they count at slightly different moments, and their days can start at
+different times. A large one can come from test ads or ads on your own phone. A mediator may count
+these at the price it expected, while the network doesn't pay for them. Add your phone as a test device
+in each network as well as in the mediator.</p>
+
+<h3 id="adunits">Should mediated and direct ads have their own ad units?</h3>
+<p>Yes. If one ad unit is used both through a mediator and directly, nobody can tell its ads apart, and
+some may be left out when the mediator's figures count. If Devglance has an ad unit wrong, change it
+in Settings, under Mediated ads.</p>
+
+<h3 id="late">Why are the latest days empty?</h3>
+<p>The service hasn't reported them yet. Google Play's installs are usually 3 to 7 days behind, and
+Apple's reports come the next day. Devglance leaves such days blank instead of showing zero, and
+compares the same number of days in the period before.</p>
+
+<h3 id="formats">Why does it say "Format not reported" or "Ad unit not reported"?</h3>
+<p>Some services don't say. Unity, for example, doesn't report the format, so Devglance gets it from the
+mediator or from the ad unit's name. An ad unit name with "rewarded", "interstitial" or "banner" in it
+helps.</p>
+
+<h2 id="privacy">Keys, privacy and backup</h2>
+
+<h3>Where are my keys kept?</h3>
+<p>In encrypted storage on your phone. They are sent only to the service they belong to. Bayland Blue
+LLC runs no server for Devglance and never receives your keys, earnings or reviews. See the
+<a href="privacy.html">privacy policy</a>.</p>
+
+<h3>Can Devglance change anything in my accounts?</h3>
+<p>It only reads, with one exception: a reply to a review, which is sent when you write it and
+confirm. Google has no read-only choice for Play Console, so its sign-in screen says Devglance can
+manage your apps. To limit access yourself, connect Google Play with a service account.</p>
+
+<h3>How do I move to a new phone?</h3>
+<p>Turn on Back up to Google Drive in Settings, and restore it on the new phone. The backup has your
+settings and choices, but never your keys or figures. So you connect each service again, and it sends
+its figures again, up to a year back. AppLovin sends only its last 45 days.</p>
+
+<h3>How do I remove everything?</h3>
+<p>Disconnect a service in Settings to delete its key and figures, or uninstall Devglance to delete
+everything it has on your phone. You can remove Google's access in your
+<a href="https://myaccount.google.com/permissions">Google account</a>.</p>
+
+<h2 id="contact">Still stuck?</h2>
+<p>In Devglance, open Settings and choose Send bug report. It opens an email with a short log that you
+can read first. The log is made to leave out your keys, figures and reviews. Or write to
+<a href="mailto:support@baylandblue.com?subject=Devglance">support@baylandblue.com</a>. Never send us
+a key or password.</p>
+<p><a href="./">Devglance</a> · <a href="privacy.html">Privacy policy</a> ·
+<a href="../terms.html">Terms of service</a></p>
+</main>
+</body>
+</html>
