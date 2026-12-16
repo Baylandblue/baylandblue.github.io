@@ -45,6 +45,9 @@
   }
   /* In dark mode the screenshots are the page's color, so they need an edge. */
   .shots img, .banner { box-sizing: border-box; border: 1px solid color-mix(in srgb, var(--muted) 35%, transparent); }
+  .shots { align-items: flex-start; }
+  .plans { width: 100%; border-collapse: collapse; }
+  .plans th, .plans td { padding: 8px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid color-mix(in srgb, var(--muted) 30%, transparent); }
   .hero .tag { margin-left: 0; font-size: 0.95em; padding: 4px 14px; }
 </style>
 </head>
@@ -69,10 +72,12 @@ shows the answer on one screen: what you earned, what changed, and what needs yo
 
 <div class="shots">
   <img src="images/screenshot_1.png" alt="The Home screen: total earnings with a chart, and figures for ad revenue, sales, impressions and eCPM" width="1080" height="1920" loading="lazy">
-  <img src="images/screenshot_2.png" alt="The Apps screen: each app's installs and earnings, and its status on Google Play and the App Store" width="1080" height="1920" loading="lazy">
-  <img src="images/screenshot_3.png" alt="The Earnings screen: daily ad revenue stacked by network, then each network's share" width="1080" height="1920" loading="lazy">
+  <img src="images/screenshot_2.png" alt="The Earnings screen: daily ad revenue stacked by network, then each network's share" width="1080" height="1920" loading="lazy">
+  <img src="images/screenshot_3.png" alt="The Apps screen: each app's installs and earnings, and its status on Google Play and the App Store" width="1080" height="1920" loading="lazy">
   <img src="images/screenshot_4.png" alt="The Reviews screen: reviews from both stores in one list, each with a Reply button" width="1080" height="1920" loading="lazy">
-  <img src="images/screenshot_5.png" alt="One app's page: its earnings, sales and impressions" width="1080" height="1920" loading="lazy">
+  <img src="images/screenshot_5.png" alt="Two home-screen widgets: 28 days of earnings stacked by network, and 90 days of ad revenue as a line" width="1080" height="1440" loading="lazy">
+  <img src="images/screenshot_6.png" alt="One app's page: its earnings, sales and impressions" width="1080" height="1920" loading="lazy">
+  <img src="images/screenshot_7.png" alt="The Home screen in the light theme" width="1080" height="1920" loading="lazy">
 </div>
 <p class="meta">The apps and figures in these pictures are made up.</p>
 
@@ -96,13 +101,34 @@ shows the answer on one screen: what you earned, what changed, and what needs yo
       even if its ids differ</li>
 </ul>
 
+<h2 id="pro">Free and Pro</h2>
+<p>Devglance is free to download and has no ads. The free version is enough for one app. Pro is for
+several apps or ad services.</p>
+<table class="plans">
+  <thead><tr><th></th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Apps</th><td>One per store</td><td>All</td></tr>
+    <tr><th scope="row">Ad services</th><td>One</td><td>All, in one total</td></tr>
+    <tr><th scope="row">Periods</th><td>Up to 28 days, and this month</td><td>Also 90 days, last month and any dates in the past year</td></tr>
+    <tr><th scope="row">Reviews</th><td>Read</td><td>Read and reply</td></tr>
+    <tr><th scope="row">Charts, breakdowns, release status, notifications, currency</th><td>Yes</td><td>Yes</td></tr>
+    <tr><th scope="row">Home-screen widgets</th><td>No</td><td>Yes</td></tr>
+    <tr><th scope="row">Settings backup to Google Drive</th><td>No</td><td>Yes</td></tr>
+  </tbody>
+</table>
+<p><strong>Pro costs $6.99 a month, $49.99 a year, or $99.99 once for life</strong> (US prices). All three unlock
+the same. Google Play shows the price in your currency before you buy, and you can cancel a subscription there at any
+time.</p>
+<p>The sample data has everything but the backup unlocked, so you can try Pro first. <a href="help.html#plans">Questions about
+Free and Pro</a></p>
+
 <h2>The services it reads</h2>
 <ul>
   <li><strong>Stores:</strong> Google Play and App Store Connect</li>
   <li><strong>Ads:</strong> AdMob, Unity Ads, LevelPlay and AppLovin MAX, with the other networks you
       show through their mediation</li>
 </ul>
-<p>Connect only the ones you use. Any one of them is enough to start, and you can look around with
+<p>Connect only the ones you use (one ad service in the free version). Any one of them is enough to start, and you can look around with
 sample data before you connect anything.</p>
 
 <h2>Your figures stay on your phone</h2>
