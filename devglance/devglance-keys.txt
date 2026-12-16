@@ -1,0 +1,25 @@
+Keys for Devglance
+
+1. Paste each key after its label, on the same line. Leave empty what you don't use.
+2. Save this file as plain text.
+3. In Devglance, open Settings, then Import keys from a file, and choose it.
+4. Delete every copy. Anyone who has this file can read your accounts.
+
+--- Google Play, https://play.google.com/console
+Google Play Cloud Storage URI: 
+
+--- App Store Connect, https://appstoreconnect.apple.com/access/integrations/api
+App Store Connect Key ID: 
+App Store Connect Issuer ID: 
+App Store Connect Vendor number: 
+
+--- LevelPlay, https://platform.ironsrc.com
+LevelPlay Secret key: 
+LevelPlay Refresh token: 
+
+--- AppLovin, https://dash.applovin.com/o/account#keys
+AppLovin Report Key: 
+
+--- Unity Ads, https://cloud.unity.com
+Unity Ads API key: 
+Unity Ads Organization core ID: 

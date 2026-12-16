@@ -17,12 +17,13 @@
 </style>
 </head>
 <body>
-<!-- The app links to #play, #ios, #levelplay, #applovin, #unity and #admob. Keep these ids. -->
+<!-- The app links to #play, #ios, #levelplay, #applovin, #unity, #admob and #import. Keep these ids. -->
 <main>
 <p class="crumb"><a href="./"><img src="images/app_icon.png" alt="" width="24" height="24">Devglance</a></p>
 <h1>Devglance – Help</h1>
 
 <ul>
+  <li><a href="#import">Import keys from a file</a></li>
   <li><a href="#troubleshooting">Troubleshooting</a>: <a href="#play">Google Play</a> ·
       <a href="#ios">App Store Connect</a> · <a href="#admob">AdMob</a> ·
       <a href="#levelplay">LevelPlay</a> · <a href="#unity">Unity Ads</a> ·
@@ -32,6 +33,30 @@
       dashboard</a> · <a href="#mediated">Mediated ads</a> · <a href="#late">Late figures</a></li>
   <li><a href="#privacy">Keys, privacy and backup</a></li>
   <li><a href="#contact">Still stuck?</a></li>
+</ul>
+
+<h2 id="import">Import keys from a file</h2>
+<p>Keys are long and hard to type on a phone. Instead, paste them into a text file on your computer, and
+open it in Devglance to connect everything at once.</p>
+<ol>
+  <li>On your computer, download <a href="devglance-keys.txt" download>the template</a> and open it in a
+      plain text editor, such as Notepad. In TextEdit on a Mac, first choose Format, then Make Plain
+      Text.</li>
+  <li>Paste each key after its label, on the same line. Above each service is the address where you find
+      its keys, and Devglance lists the steps when you open that service in Settings. Leave empty what you
+      don't use, and save the file as plain text (.txt).</li>
+  <li>Copy the file to your phone, best with a USB cable. Don't email it.</li>
+  <li>In Devglance, open Settings, then Import keys from a file, and choose it. Each service is tried,
+      and you see which ones worked.</li>
+  <li>Delete the file from your phone, your computer and anywhere else you put it, and empty the
+      trash. Anyone who has it can read your accounts.</li>
+</ol>
+<ul>
+  <li><strong>AdMob isn't in the template</strong>, because it signs in with Google. Google Play can do
+      that too. If you use it, the Cloud Storage URI is all you need from the template.</li>
+  <li><strong>Key files don't fit in it.</strong> Apple's .p8 file, and Google's JSON file if you use a
+      service account, are chosen in the service's own setup. What you pasted in the template is filled in
+      there already.</li>
 </ul>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
@@ -75,7 +100,7 @@ is usually on its side. Try again later.</p>
       Financial Reports. If there is one under your own name and one under your company's, use the
       company's.</li>
   <li><strong>You lost the .p8 file:</strong> Apple lets you download it only once. Create a new key,
-      and revoke the old one.</li>
+      and revoke the old one. See <a href="#keyfiles">what to do with the file</a>.</li>
 </ul>
 
 <h3 id="admob">AdMob</h3>
@@ -192,6 +217,16 @@ helps.</p>
 <p>In encrypted storage on your phone. They are sent only to the service they belong to. Bayland Blue
 LLC runs no server for Devglance and never receives your keys, earnings or reviews. See the
 <a href="privacy.html">privacy policy</a>.</p>
+
+<h3 id="keyfiles">Can I delete the .p8 file once I'm connected?</h3>
+<p>Yes, delete it from your phone. Devglance reads it once and keeps the key in encrypted storage, so it
+never needs the file again. The same goes for Google's service account file.</p>
+<p>Before you do, put a copy of the .p8 somewhere safe that isn't your phone, such as a password manager
+that can hold files. Apple lets you download it only once, and you need it again to connect a new phone or
+to reinstall Devglance. If you no longer have it, revoke that key in App Store Connect and create a new
+one. For Google's file, you can create a new key at any time.</p>
+<p>If a key file may have reached someone else, revoke the key where you made it. Deleting the file
+doesn't stop a copy from working.</p>
 
 <h3>Can Devglance change anything in my accounts?</h3>
 <p>It only reads, with one exception: a reply to a review, which is sent when you write it and
