@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["6KNXM9CSSM.com.baylandblue.glance401k"],
+        "components": [
+          { "/": "/glance401k/update*", "comment": "Shared accounts: https://baylandblue.com/glance401k/update#DATA" }
+        ]
+      }
+    ]
+  }
+}

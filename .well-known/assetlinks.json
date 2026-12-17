@@ -12,5 +12,19 @@
         "84:AD:30:AE:A3:B8:F1:5F:97:9C:98:74:4B:21:D7:2F:42:25:C7:04:F5:16:48:35:48:3C:27:66:29:F7:9C:2A"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.baylandblue.glance401k",
+      "sha256_cert_fingerprints": [
+        "C3:C3:91:41:DA:99:71:58:A1:3A:DE:5B:01:B8:EF:61:E0:9D:89:A5:72:5F:0D:78:33:4E:D3:84:95:1B:06:52",
+        "24:BF:D9:F6:93:E2:11:FE:86:DC:87:31:1E:9E:00:37:3E:0C:0C:27:6B:49:A8:B4:48:48:35:D8:B1:76:A6:F8",
+        "84:AD:30:AE:A3:B8:F1:5F:97:9C:98:74:4B:21:D7:2F:42:25:C7:04:F5:16:48:35:48:3C:27:66:29:F7:9C:2A"
+      ]
+    }
   }
 ]
