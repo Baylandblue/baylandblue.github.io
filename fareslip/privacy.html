@@ -27,8 +27,8 @@ This policy explains what information the app uses, where it goes, and the choic
   <li>Receipts are read on your device, unless you choose to have them read by an AI service
       (Claude, ChatGPT or Gemini) with your own API key. Then each receipt you scan goes straight
       from your device to that service, never to Bayland Blue LLC.</li>
-  <li>The app never connects to your bank or card account. A card statement is a file you choose,
-      and it is read on your device.</li>
+  <li>The app never connects to your bank or card account. A card statement is a file you choose or
+      a page you scan, and it is read on your device.</li>
   <li>Google Play handles purchases. The app never sees your payment details.</li>
   <li>The app has no ads and no analytics. Bayland Blue LLC does not collect, receive or sell your
       data, except a bug report you choose to email us yourself.</li>
@@ -43,9 +43,9 @@ This policy explains what information the app uses, where it goes, and the choic
       payment method, notes, distances for mileage, and return-by and warranty dates.</li>
   <li><strong>Scans and files:</strong> each receipt or document as a PDF, with the text read from
       it so you can search it, and a small preview picture.</li>
-  <li><strong>Card statements:</strong> the charges from a statement you import: date, description
-      and amount. For a trip, only the charges from a few days around its dates are kept; the rest of
-      the file is not.</li>
+  <li><strong>Card statements:</strong> a statement you import or scan, as a PDF if it is one, and all
+      its charges: date, description and amount. A report you make shows only the lines you added as
+      expenses, not the rest of the statement. You can delete a statement at any time.</li>
   <li><strong>Reports:</strong> the PDF, Excel and CSV files you make.</li>
   <li><strong>Settings:</strong> your language, theme, reminder time, your own categories and saved
       trip extras, and how receipts are read.</li>
@@ -176,7 +176,8 @@ Fareslip folder in your Drive until you delete it.</p>
 <p>If you connect Google Drive in Settings, the app keeps a copy of your projects in a Fareslip folder
 in your own Google Drive, with a folder for each project. It holds each receipt and document as a PDF
 and a file with the project's details: everything listed above under "Information stored on your
-device" except card statements, reports and settings. The app updates the copy when something changes, and once
+device" except reports and settings. Card statements go in a folder of their own, "Card statements",
+so sharing a project's folder doesn't share them. The app updates the copy when something changes, and once
 you're back online if you weren't, even when the app is closed (Android runs that update in the
 background), and moves what you delete on the phone to your Drive's trash.</p>
 <p>If you export a report to Google Sheets (Fareslip Pro), the app puts that report, as a Google
