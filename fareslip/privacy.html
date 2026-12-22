@@ -12,7 +12,7 @@
 <main>
 <p class="crumb"><a href="./"><img src="images/app_icon.png" alt="" width="24" height="24">Fareslip</a></p>
 <h1>Fareslip – Privacy Policy</h1>
-<p class="meta">Effective December 21, 2026 · Bayland Blue LLC</p>
+<p class="meta">Effective December 22, 2026 · Bayland Blue LLC</p>
 
 <p>Fareslip ("the app") is made by Bayland Blue LLC. It scans and keeps your receipts and documents,
 such as a trip's expenses, medical receipts or user manuals, and makes expense reports from them.
@@ -24,8 +24,9 @@ This policy explains what information the app uses, where it goes, and the choic
       notes and reports are stored on your device. Bayland Blue LLC does not receive them.</li>
   <li>If you connect it, a copy is kept in your own Google Drive, where the app can see only the files
       it made.</li>
-  <li>Receipts are read on your device. The pictures and their text are not sent anywhere to be
-      read.</li>
+  <li>Receipts are read on your device, unless you choose to have them read by an AI service
+      (Claude, ChatGPT or Gemini) with your own API key. Then each receipt you scan goes straight
+      from your device to that service, never to Bayland Blue LLC.</li>
   <li>The app never connects to your bank or card account. A card statement is a file you choose,
       and it is read on your device.</li>
   <li>Google Play handles purchases. The app never sees your payment details.</li>
@@ -47,7 +48,10 @@ This policy explains what information the app uses, where it goes, and the choic
       the file is not.</li>
   <li><strong>Reports:</strong> the PDF, Excel and CSV files you make.</li>
   <li><strong>Settings:</strong> your language, theme, reminder time, your own categories and saved
-      trip extras.</li>
+      trip extras, and how receipts are read.</li>
+  <li><strong>Your AI service key:</strong> if you add one, it is kept in your device's secure
+      storage (Android Keystore), never in your Google Drive copy, the app's log or a bug
+      report.</li>
 </ul>
 <p>The app's data is left out of Android's backup to Google. If you move to a new phone with
 Android's phone-to-phone transfer, the app's data may be copied directly to the new phone.</p>
@@ -63,6 +67,32 @@ information about how the scanner and text recognition are working: device and a
 an identifier for the installation, how long they took, and error codes. Google uses this to keep
 ML Kit working and to improve it, under the <a href="https://developers.google.com/ml-kit/terms">ML
 Kit terms</a> and <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+
+<h2>Reading receipts with AI (optional)</h2>
+<p>In Settings, under Reading receipts, you choose how the app reads a receipt's merchant, date,
+amounts and currency. Reading on the device is the default.</p>
+<ul>
+  <li><strong>The phone's built-in AI.</strong> On phones that have it, the app can use Gemini Nano,
+      Google's AI built into Android (or Apple Intelligence on iPhone). The app gives it the text
+      recognized on the receipt, and it answers on the device. Nothing is sent anywhere. If the
+      phone has not downloaded the AI model yet, the app offers to download it from Google; the
+      download sends Google only what any download does.</li>
+  <li><strong>Your own AI service (Fareslip Pro).</strong> If you add an API key for Anthropic's
+      Claude, OpenAI's ChatGPT or Google's Gemini, each receipt you scan from then on is sent from
+      your device directly to that service to be read: the picture of each page (up to three), the
+      text recognized on it, your trip's or country's currency and today's date. The service sends
+      back what it read, and the app fills in the entry for you to check. When you save the key,
+      the app checks it with the service by looking up the model you chose, which sends no receipt.
+      Your key and your receipts never go to Bayland Blue LLC. What the service does with them is
+      under your agreement with it: see the privacy policies of
+      <a href="https://www.anthropic.com/legal/privacy">Anthropic</a>,
+      <a href="https://openai.com/policies/privacy-policy/">OpenAI</a> and
+      <a href="https://policies.google.com/privacy">Google</a>. You pay the service for its use.
+      You can switch back to reading on the device, or remove the key, at any time in
+      Settings.</li>
+</ul>
+<p>Medical receipts in an expenses project are read the same way as any other, so if you do not
+want them sent to your AI service, keep reading on the device while you scan them.</p>
 
 <h2>Translating receipts</h2>
 <p>If you translate a receipt (Fareslip Pro), the app works out its language and translates it with
