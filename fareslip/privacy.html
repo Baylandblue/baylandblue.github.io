@@ -64,6 +64,14 @@ an identifier for the installation, how long they took, and error codes. Google 
 ML Kit working and to improve it, under the <a href="https://developers.google.com/ml-kit/terms">ML
 Kit terms</a> and <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
 
+<h2>Translating receipts</h2>
+<p>If you translate a receipt (Fareslip Pro), the app works out its language and translates it with
+Google's ML Kit, on the device. The first time you translate from a language, the app asks before
+downloading that language's translation model from Google, about 30 MB, which is then kept on the
+device. The download sends Google only what any download does, such as your device's network
+address; the receipt and its text are not sent. ML Kit's technical information, described above,
+covers translation too.</p>
+
 <h2>Files you choose</h2>
 <p>You can import a PDF, photos, or a card statement (a PDF or CSV file), or share a PDF or photo
 to the app from another app. The app reads only the files you pick or share, on your device, and
