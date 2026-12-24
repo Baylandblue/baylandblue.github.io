@@ -15,7 +15,8 @@
 <p class="meta">Effective December 24, 2026 · Bayland Blue LLC</p>
 
 <p>Fareslip ("the app") is made by Bayland Blue LLC. It scans and keeps your receipts and documents,
-such as a trip's expenses, medical receipts or user manuals, and makes expense reports from them.
+such as a trip's expenses, medical receipts, medicine labels or user manuals, and makes expense reports
+and lists from them. It runs on Android, iPhone and iPad; where they differ, this policy says so.
 This policy explains what information the app uses, where it goes, and the choices you have.</p>
 
 <h2>The short version</h2>
@@ -29,7 +30,7 @@ This policy explains what information the app uses, where it goes, and the choic
       from your device to that service, never to Bayland Blue LLC.</li>
   <li>The app never connects to your bank or card account. A card statement is a file you choose or
       a page you scan, and it is read on your device.</li>
-  <li>Google Play handles purchases. The app never sees your payment details.</li>
+  <li>Google Play (on Android) or the App Store (on iPhone and iPad) handles purchases. The app never sees your payment details.</li>
   <li>The app has no ads and no analytics. Bayland Blue LLC does not collect, receive or sell your
       data, except a bug report you choose to email us yourself.</li>
 </ul>
@@ -57,19 +58,26 @@ This policy explains what information the app uses, where it goes, and the choic
   <li><strong>Settings:</strong> your language, theme, reminder time, your own categories and saved
       trip extras, and how receipts are read.</li>
   <li><strong>Your AI service key:</strong> if you add one, it is kept in your device's secure
-      storage (Android Keystore), never in your Google Drive copy, the app's log or a bug
+      storage (the Android Keystore, or the Keychain on iPhone and iPad), never in your Google Drive copy, the app's log or a bug
       report.</li>
 </ul>
 <p>The app's data is left out of Android's backup to Google. If you move to a new phone with
 Android's phone-to-phone transfer, the app's data may be copied directly to the new phone.</p>
+<p>On iPhone and iPad, the app's data is part of your device's own backup, to iCloud or to your
+computer, if you have that turned on. Apple keeps an iCloud backup under
+<a href="https://www.apple.com/legal/privacy/">its own policy</a>. You can leave Fareslip out of it in your
+device's iCloud settings.</p>
 
 <h2>Scanning and reading receipts</h2>
-<p>The scanner is Google's document scanner, part of Google Play services on your device. It
+<p><strong>On iPhone and iPad</strong>, the scanner is Apple's document camera, and the text is read with
+Apple's text recognition, both part of iOS. The app asks for permission to use the camera, only to scan.
+The pictures and the text stay on the device.</p>
+<p><strong>On Android</strong>, the scanner is Google's document scanner, part of Google Play services on your device. It
 opens the camera itself, so the app has no camera permission of its own, and it gives the app only
 the pages you keep. The app then reads the text with Google's ML Kit text recognition, which works
 on the device.</p>
 <p>The pictures, the text and what the app reads from them are not sent to Google or anyone else.
-Like any app using ML Kit, its parts in Google Play services and in the app send Google technical
+Like any app using ML Kit (on iPhone and iPad, for translation), its parts in Google Play services and in the app send Google technical
 information about how the scanner and text recognition are working: device and app details,
 an identifier for the installation, how long they took, and error codes. Google uses this to keep
 ML Kit working and to improve it, under the <a href="https://developers.google.com/ml-kit/terms">ML
@@ -80,7 +88,7 @@ Kit terms</a> and <a href="https://policies.google.com/privacy">Google's privacy
 amounts and currency. Reading on the device is the default.</p>
 <ul>
   <li><strong>The phone's built-in AI.</strong> On phones that have it, the app can use Gemini Nano,
-      Google's AI built into Android (or Apple Intelligence on iPhone). The app gives it the text
+      Google's AI built into Android. This isn't on iPhone or iPad yet. The app gives it the text
       recognized on the receipt, and it answers on the device. Nothing is sent anywhere. If the
       phone has not downloaded the AI model yet, the app offers to download it from Google; the
       download sends Google only what any download does.</li>
@@ -112,7 +120,7 @@ address; the receipt and its text are not sent. ML Kit's technical information, 
 covers translation too.</p>
 
 <h2>Your calendar and the country you're in</h2>
-<p>"Trips from your calendar" is off until you turn it on in Settings, which asks for permission to
+<p>These two are on Android only for now. "Trips from your calendar" is off until you turn it on in Settings, which asks for permission to
 read your calendar. The app then reads the calendars on your device, on the device, looking for hotel
 stays and flights in the coming weeks, and offers to start a trip with their dates and place filled
 in. When you add a receipt, it also shows that day's events, so you can add one to the receipt's
@@ -125,7 +133,7 @@ as Japan, for yen). This needs no permission and is not your location: it is rea
 when you add an entry to a trip, and is neither stored nor sent.</p>
 
 <h2>Files you choose</h2>
-<p>You can import a PDF, photos, or a card statement (a PDF or CSV file), or share a PDF or photo
+<p>You can import a PDF, photos, or a card statement (a PDF or CSV file), or, on Android, share a PDF or photo
 to the app from another app. The app reads only the files you pick or share, on your device, and
 keeps a copy of a receipt or document in its storage.</p>
 <p>The app never connects to a bank, a card account or a service that reads them for it.</p>
@@ -138,19 +146,20 @@ to share.</p>
 <h2>Reminders</h2>
 <p>If you allow notifications, the app can remind you to scan the day's receipts during a trip,
 before a report is due, and before a return or warranty date. Reminders are made on your device and
-set with Android's alarm service, and they are set again after your device restarts. No messaging
+set with Android's alarm service or Apple's notifications, and they stay set after your device restarts. No messaging
 service is involved.</p>
 
 <h2>Buying Fareslip Pro</h2>
-<p>Purchases are made through Google Play, which handles the payment under
-<a href="https://policies.google.com/privacy">its own policy</a>. The app asks Google Play whether
-you own Pro and keeps the answer on your device. It never sees your payment details. Like any seller
-on Google Play, Bayland Blue LLC can see its orders in Google Play's own records, such as the
-product, price, country and order number. They are not connected to anything in the app.</p>
+<p>Purchases are made through Google Play or, on iPhone and iPad, the App Store. The store handles the
+payment under its own policy (<a href="https://policies.google.com/privacy">Google</a>,
+<a href="https://www.apple.com/legal/privacy/">Apple</a>). The app asks the store whether
+you own Pro and keeps the answer on your device. It never sees your payment details. Like any seller,
+Bayland Blue LLC can see its sales in the store's own records, such as the
+product, price, country and, on Google Play, the order number. They are not connected to anything in the app.</p>
 
 <h2>Ratings</h2>
-<p>After you've used the app for a while, it may ask Google Play to show its rating window. Google
-Play shows it, and any rating or review you give goes to Google under its terms. The app doesn't
+<p>After you've used the app for a while, it may ask Google Play or the App Store to show its rating
+window. The store shows it, and any rating or review you give goes to Google or Apple under its terms. The app doesn't
 receive it.</p>
 
 <h2>Links</h2>
@@ -174,7 +183,11 @@ delete one when you ask.</p>
   <li><strong>A project:</strong> deleting it does the same for the project, all its entries, its
       reports and its card statement charges.</li>
   <li><strong>Everything:</strong> uninstalling the app deletes all it has stored on your
-      device.</li>
+      device, with one exception. On iPhone and iPad, the Keychain can keep an AI service key you added
+      and your Google sign-in after the app is gone. Before you uninstall, remove the key in
+      Settings, and remove the app's access in your
+      <a href="https://myaccount.google.com/permissions">Google account</a>. Copies in your
+      device's backups stay until those backups are replaced or deleted.</li>
 </ul>
 <p>Files you have shared or exported stay wherever you sent or saved them. If you sync to Google
 Drive, what you delete on the phone goes to your Drive's trash, and uninstalling the app leaves the
@@ -186,8 +199,8 @@ in your own Google Drive, with a folder for each project. It holds each receipt 
 and, in a folder called "Sync data", files with each project's details: everything listed above under "Information stored on your
 device" except reports and settings. Card statements go in a folder of their own, "Card statements",
 so sharing a project's folder doesn't share them. The app updates the copy when something changes, and once
-you're back online if you weren't, even when the app is closed (Android runs that update in the
-background), and moves what you delete on the phone to your Drive's trash.</p>
+you're back online if you weren't, on Android even when the app is closed (Android runs that update in the
+background; on iPhone and iPad it waits until you open the app), and moves what you delete on the phone to your Drive's trash.</p>
 <p>If you connect the same Google account in the app on another device, both read that folder to stay in
 step: what you add, change or delete on one is added, changed or deleted on the other. To tell the
 devices' files apart, each gets a random name that says nothing about the device or you.</p>
@@ -216,7 +229,7 @@ Fareslip folder, until you delete it. You can remove the app's access at any tim
 Bayland Blue LLC does not knowingly collect personal information from children.</p>
 
 <h2>Your rights</h2>
-<p>Bayland Blue LLC does not hold personal data about you, apart from order records in Google Play
+<p>Bayland Blue LLC does not hold personal data about you, apart from sales records in the stores
 and any bug report you email us, which we delete on request. Your data in the app is on your device,
 and in your own Google Drive if you connect it, under your control.</p>
 
