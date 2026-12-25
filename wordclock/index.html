@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://baylandblue.com/wordclock/">
+<title>Word Clock</title>
+<meta name="description" content="Word Clock: a home-screen widget that tells the time in words. Letters light up to spell it out, in 11 languages, with your choice of face, color and font. No ads. Coming soon to iPhone, iPad and Android.">
+<meta property="og:title" content="Word Clock">
+<meta property="og:description" content="A home-screen widget that spells out the time in glowing letters, in 11 languages. Coming soon to iPhone, iPad and Android.">
+<meta property="og:url" content="https://baylandblue.com/wordclock/">
+<meta property="og:image" content="https://baylandblue.com/wordclock/images/app_icon.png">
+<link rel="icon" href="images/app_icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* This page's palette: the Black Glass face and its red reminder. */
+  :root { --accent: #b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #ff8a80; } }
+  .demo { margin: 28px 0; }
+  #clock { --lit: #fff; --size: min(27px, 6.9vw); display: grid; grid-template-columns: repeat(12, var(--size)); grid-auto-rows: var(--size);
+    width: max-content; margin: 0 auto 16px; padding: calc(var(--size) * 1.1); border: 2px solid #3a3d42; border-radius: 28px;
+    background: linear-gradient(#1b1d20, #292b2f); }
+  #clock i { display: flex; align-items: center; justify-content: center; font: 400 calc(var(--size) * .8 * var(--scale, 1))/1 system-ui, sans-serif;
+    color: rgb(255 255 255 / .18); }
+  #clock i.on { color: var(--lit); font-weight: 600; text-shadow: 0 0 .5em var(--lit); }
+  #clock i.red { --lit: var(--reminder, #ff3b30); }
+  #clock.bare i:not(.on) { color: transparent; }
+  .demo form { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 20px; }
+  .demo form[hidden] { display: none; }
+  .demo label { padding: 6px 0; cursor: pointer; }
+  .demo select { font: inherit; padding: 6px 8px; margin-left: 6px; }
+  .demo p { text-align: center; margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<main>
+<p class="crumb"><a href="../"><img src="../images/bayland_blue_icon_48.png" alt="" width="24" height="24">Bayland Blue LLC</a></p>
+
+<div class="hero">
+  <img src="images/app_icon.png" alt="Word Clock app icon" width="112" height="112">
+  <div>
+    <h1>Word Clock</h1>
+    <p class="meta">The time in words, on your home screen.</p>
+    <p><span class="tag">Coming soon to iPhone, iPad and Android</span></p>
+  </div>
+</div>
+
+<div class="demo">
+  <div id="clock" role="img" aria-label="A grid of letters. The lit ones read: it is five minutes to ten"><i class="on">I</i><i class="on">T</i><i>F</i><i class="on">I</i><i class="on">S</i><i>R</i><i>T</i><i>E</i><i>N</i><i>X</i><i>V</i><i>Z</i><i>F</i><i>I</i><i>F</i><i>T</i><i>E</i><i>E</i><i>N</i><i>P</i><i>L</i><i>H</i><i>B</i><i>P</i><i>Z</i><i>T</i><i>W</i><i>E</i><i>N</i><i>T</i><i>Y</i><i>K</i><i class="on">F</i><i class="on">I</i><i class="on">V</i><i class="on">E</i><i>T</i><i>H</i><i>I</i><i>R</i><i>T</i><i>Y</i><i>B</i><i>Q</i><i>B</i><i>G</i><i>D</i><i>L</i><i>N</i><i class="on">M</i><i class="on">I</i><i class="on">N</i><i class="on">U</i><i class="on">T</i><i class="on">E</i><i class="on">S</i><i>N</i><i>P</i><i>F</i><i>M</i><i>P</i><i>A</i><i>S</i><i>T</i><i>G</i><i>W</i><i class="on">T</i><i class="on">O</i><i>N</i><i>G</i><i>Q</i><i>D</i><i>O</i><i>N</i><i>E</i><i>V</i><i>T</i><i>W</i><i>O</i><i>T</i><i>H</i><i>R</i><i>E</i><i>E</i><i>F</i><i>O</i><i>U</i><i>R</i><i>F</i><i>I</i><i>V</i><i>E</i><i>Z</i><i>S</i><i>I</i><i>X</i><i>S</i><i>E</i><i>V</i><i>E</i><i>N</i><i>P</i><i>C</i><i>E</i><i>I</i><i>G</i><i>H</i><i>T</i><i>N</i><i>I</i><i>N</i><i>E</i><i>G</i><i class="on">T</i><i class="on">E</i><i class="on">N</i><i>J</i><i>X</i><i>C</i><i>G</i><i>E</i><i>L</i><i>E</i><i>V</i><i>E</i><i>N</i><i>T</i><i>W</i><i>E</i><i>L</i><i>V</i><i>E</i><i>J</i><i>Q</i><i>V</i><i>D</i><i>K</i><i>C</i><i>O</i><i>C</i><i>L</i><i>O</i><i>C</i><i>K</i></div>
+  <p id="now" hidden></p>
+  <form id="options" hidden>
+    <label>Language<select id="language"></select></label>
+    <label>Color<select id="color"><option value="#ffffff">White</option><option value="#ff3b30">Red</option><option value="#ffb300">Amber</option><option value="#00e676">Green</option><option value="#4fc3f7">Ice blue</option><option value="#5c9dff">Blue</option><option value="#b388ff">Violet</option><option value="#ff4fa3">Neon magenta</option></select></label>
+    <label><input type="checkbox" id="unused" checked> Show unused letters</label>
+    <label><input type="checkbox" id="red"> Red at five minutes to the hour</label>
+  </form>
+</div>
+
+<p>Word Clock is a home-screen widget with no hands and no numbers. It's a grid of letters, and the
+right ones light up to spell the time. Try it above: the letters are the app's own, running live on
+your own time.</p>
+
+<h2>How it works</h2>
+<p>The words change every five minutes, and the clock never runs ahead. From 9:55 until 10:00 it
+says "it is five minutes to ten", and then "it is ten o'clock".</p>
+
+<h2>Make it yours</h2>
+<ul>
+  <li><strong>11 languages:</strong> English, Spanish, Portuguese, French, German, Italian, Russian,
+      Japanese, Korean, Chinese and Turkish. Each has its own letters and its own way of telling
+      the time, and each clock can have its own language</li>
+  <li><strong>Six faces:</strong> Black Glass, Porcelain, Midnight, Terminal, Newsprint and Clear</li>
+  <li><strong>Eight word colors and five fonts,</strong> on any face</li>
+  <li><strong>Unused letters</strong> faintly visible, like a real backlit clock, or hidden so
+      only the time is there</li>
+  <li><strong>A red reminder:</strong> if you like, the minutes turn red at five to the hour, so
+      you know the next one is about to start</li>
+  <li><strong>As many clocks as you like,</strong> each with its own look. Wide clocks get a wide
+      grid, so the letters stay large</li>
+</ul>
+
+<h2>One purchase, nothing else</h2>
+<p>Word Clock will be a one-time paid download: no ads, no in-app purchases, no subscription and no
+account. The app has no internet access and collects nothing. See the
+<a href="privacy.html">privacy policy</a>.</p>
+<p>The app is still being finished, so details may change before it's released.</p>
+
+<h2>Support</h2>
+<p>Questions or ideas:
+<a href="mailto:support@baylandblue.com?subject=Word%20Clock">support@baylandblue.com</a></p>
+<p><a href="privacy.html">Privacy policy</a> · <a href="../terms.html">Terms of service</a></p>
+</main>
+<script src="clocks.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var clock = $('clock'), timer;
+  for (var code in CLOCKS) $('language').add(new Option(CLOCKS[code].name, code));
+  var mine = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  $('language').value = CLOCKS[mine] ? mine : 'en';
+
+  function draw() {
+    var code = $('language').value, c = CLOCKS[code];
+    var d = new Date(), step = Math.floor(d.getMinutes() / 5);
+    var cells = c.rows.map(function (row) { return Array.from(row).map(function (l) { return [l, '']; }); });
+    var spoken = c.times[step][d.getHours() % 12].map(function (w) {
+      var red = $('red').checked && step === 11 && c.red.indexOf(w) >= 0;
+      return c.words[w].map(function (s) {
+        for (var i = 0, word = ''; i < s[2]; i++) {
+          cells[s[0]][s[1] + i][1] = red ? 'on red' : 'on';
+          word += cells[s[0]][s[1] + i][0];
+        }
+        return word;
+      }).join(' ');
+    }).join(' ').toLocaleLowerCase(code);
+    clock.textContent = '';
+    cells.forEach(function (row) {
+      row.forEach(function (cell) {
+        var i = document.createElement('i');
+        i.textContent = cell[0];
+        i.className = cell[1];
+        clock.appendChild(i);
+      });
+    });
+    clock.lang = code;
+    clock.setAttribute('aria-label', 'A grid of letters. The lit ones read: ' + spoken);
+    clock.className = $('unused').checked ? '' : 'bare';
+    clock.style.setProperty('--scale', c.scale);
+    clock.style.setProperty('--lit', $('color').value);
+    // On red words the reminder is white, as in the app.
+    clock.style.setProperty('--reminder', /#ff(3b30|4fa3)/.test($('color').value) ? '#fff' : '#ff3b30');
+    $('now').textContent = "It's " + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '.';
+    clearTimeout(timer);
+    timer = setTimeout(draw, 60000 - d.getTime() % 60000 + 20);
+  }
+  $('options').addEventListener('change', draw);
+  $('options').addEventListener('submit', function (e) { e.preventDefault(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) draw(); });
+  $('options').hidden = $('now').hidden = false;
+  draw();
+})();
+</script>
+</body>
+</html>
