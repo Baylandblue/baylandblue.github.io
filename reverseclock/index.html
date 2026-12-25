@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://baylandblue.com/reverseclock/">
+<title>Reverse Analog Clock Widget</title>
+<meta name="description" content="Reverse Analog Clock Widget: an analog clock widget whose hands turn counterclockwise, and it still tells the right time. Regular numbers, Roman numerals or none. Coming soon to iPhone, iPad and Android.">
+<meta property="og:title" content="Reverse Analog Clock Widget">
+<meta property="og:description" content="An analog clock widget that runs backwards and still tells the right time. Coming soon to iPhone, iPad and Android.">
+<meta property="og:url" content="https://baylandblue.com/reverseclock/">
+<meta property="og:image" content="https://baylandblue.com/reverseclock/images/app_icon.png">
+<link rel="icon" href="images/app_icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* This page's palette: the icon's navy, brass and red. */
+  :root { --accent: #26324a; --face: #fbf6ea; --ink: #26324a; --brass: #c99a4b; --red: #c0392b; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #e0b96f; } }
+  .demo { margin: 28px 0; text-align: center; }
+  .demo svg { display: block; width: min(340px, 86vw); height: auto; margin: 0 auto 14px; }
+  .demo text { font: 700 17px Georgia, "Times New Roman", serif; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+  .demo fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+  .demo legend { padding: 0; margin: 0 auto 4px; font-weight: 600; }
+  .demo label { padding: 6px 0; cursor: pointer; }
+  .demo [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+<p class="crumb"><a href="../"><img src="../images/bayland_blue_icon_48.png" alt="" width="24" height="24">Bayland Blue LLC</a></p>
+
+<div class="hero">
+  <img src="images/app_icon.png" alt="Reverse Analog Clock Widget app icon" width="112" height="112">
+  <div>
+    <h1>Reverse Analog Clock Widget</h1>
+    <p class="meta">The analog clock that runs backwards, and still tells the right time.</p>
+    <p><span class="tag">Coming soon to iPhone, iPad and Android</span></p>
+  </div>
+</div>
+
+<div class="demo">
+  <svg viewBox="0 0 240 240" role="img" aria-label="A clock with its numbers running counterclockwise">
+    <circle cx="120" cy="120" r="116" fill="var(--brass)"/>
+    <circle cx="120" cy="120" r="109" fill="var(--face)"/>
+    <g id="ticks" stroke="var(--ink)"></g>
+    <g id="numbers"></g>
+    <g stroke-linecap="round">
+      <line id="hour" x1="120" y1="132" x2="120" y2="70" stroke="var(--ink)" stroke-width="7" transform="rotate(-305 120 120)"/>
+      <line id="minute" x1="120" y1="136" x2="120" y2="42" stroke="var(--ink)" stroke-width="4.5" transform="rotate(-60 120 120)"/>
+      <line id="second" x1="120" y1="142" x2="120" y2="32" stroke="var(--red)" stroke-width="1.8" transform="rotate(0 120 120)"/>
+    </g>
+    <circle cx="120" cy="120" r="6" fill="var(--red)"/>
+  </svg>
+  <fieldset id="styles" hidden>
+    <legend>It's <span id="now"></span>. Pick the numbers:</legend>
+    <label><input type="radio" name="n" value="regular" checked> Regular</label>
+    <label><input type="radio" name="n" value="roman"> Roman</label>
+    <label><input type="radio" name="n" value="none"> None</label>
+  </fieldset>
+</div>
+
+<p>Reverse Analog Clock Widget will put a classic clock on your home screen, with its hands turning
+counterclockwise. The clock above shows the idea, running live on your own time.</p>
+
+<h2>How to read it</h2>
+<p>12 is at the top, as always. From there everything goes the other way: 1, 2 and 3 run down the
+left side, and 9, 10 and 11 come back up the right. Read the hands against the numbers and you have
+the correct time. Then try it with the numbers off.</p>
+
+<h2>What we're building</h2>
+<ul>
+  <li><strong>Numbers your way:</strong> regular numbers, Roman numerals, or none</li>
+  <li><strong>Tick marks:</strong> hours, hours and minutes, or a completely bare dial</li>
+  <li><strong>Dials and colors:</strong> several looks, and a choice of colors for each</li>
+  <li><strong>As many clocks as you like,</strong> each with its own look</li>
+  <li><strong>Nothing else:</strong> a one-time paid download with no ads, no in-app purchases, no
+      subscription and no account. It will collect nothing. See the
+      <a href="privacy.html">privacy policy</a></li>
+</ul>
+<p>The app is still being made, so details may change before it's released.</p>
+
+<h2>Support</h2>
+<p>Questions or ideas:
+<a href="mailto:support@baylandblue.com?subject=Reverse%20Analog%20Clock%20Widget">support@baylandblue.com</a></p>
+<p><a href="privacy.html">Privacy policy</a> · <a href="../terms.html">Terms of service</a></p>
+</main>
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  var ROMAN = ['I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+  var $ = function (id) { return document.getElementById(id); };
+  // Degrees clockwise from 12; every angle on this clock is negative.
+  function point(deg, r) {
+    var a = deg * Math.PI / 180;
+    return [120 + r * Math.sin(a), 120 - r * Math.cos(a)];
+  }
+  for (var m = 0; m < 60; m++) {
+    var hour = m % 5 === 0, a = point(-m * 6, 104), b = point(-m * 6, hour ? 95 : 100);
+    var t = document.createElementNS(NS, 'line');
+    t.setAttribute('x1', a[0]); t.setAttribute('y1', a[1]);
+    t.setAttribute('x2', b[0]); t.setAttribute('y2', b[1]);
+    t.setAttribute('stroke-width', hour ? 3 : 1);
+    $('ticks').appendChild(t);
+  }
+  function numbers(kind) {
+    $('numbers').textContent = '';
+    if (kind === 'none') return;
+    for (var n = 1; n <= 12; n++) {
+      var p = point(-n * 30, 80), t = document.createElementNS(NS, 'text');
+      t.setAttribute('x', p[0]); t.setAttribute('y', p[1]);
+      if (kind === 'roman') t.style.fontSize = '13.5px';
+      t.textContent = kind === 'roman' ? ROMAN[n - 1] : n;
+      $('numbers').appendChild(t);
+    }
+  }
+  function turn(id, deg) { $(id).setAttribute('transform', 'rotate(' + -deg + ' 120 120)'); }
+  function tick() {
+    var d = new Date(), h = d.getHours() % 12, m = d.getMinutes(), s = d.getSeconds();
+    turn('hour', h * 30 + m / 2);
+    turn('minute', m * 6);
+    turn('second', s * 6);
+    $('now').textContent = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    setTimeout(tick, 1000 - d.getMilliseconds());
+  }
+  $('styles').addEventListener('change', function (e) { numbers(e.target.value); });
+  $('styles').hidden = false;
+  numbers((document.querySelector('input[name=n]:checked') || { value: 'regular' }).value);
+  tick();
+})();
+</script>
+</body>
+</html>
