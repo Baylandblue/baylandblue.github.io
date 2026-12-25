@@ -22,6 +22,7 @@
   .demo fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
   .demo legend { padding: 0; margin: 0 auto 4px; font-weight: 600; }
   .demo label { padding: 6px 0; cursor: pointer; }
+  .demo .mirror { flex-basis: 100%; }
   .demo [hidden] { display: none; }
 </style>
 </head>
@@ -56,6 +57,7 @@
     <label><input type="radio" name="n" value="regular" checked> Regular</label>
     <label><input type="radio" name="n" value="roman"> Roman</label>
     <label><input type="radio" name="n" value="none"> None</label>
+    <label class="mirror"><input type="checkbox" id="mirror"> Mirror-image numbers</label>
   </fieldset>
 </div>
 
@@ -69,7 +71,8 @@ the correct time. Then try it with the numbers off.</p>
 
 <h2>What we're building</h2>
 <ul>
-  <li><strong>Numbers your way:</strong> regular numbers, Roman numerals, or none</li>
+  <li><strong>Numbers your way:</strong> regular numbers, Roman numerals, or none, and
+      mirror-image numbers if you want them written backwards too</li>
   <li><strong>Tick marks:</strong> hours, hours and minutes, or a completely bare dial</li>
   <li><strong>Dials and colors:</strong> several looks, and a choice of colors for each</li>
   <li><strong>As many clocks as you like,</strong> each with its own look</li>
@@ -102,13 +105,17 @@ the correct time. Then try it with the numbers off.</p>
     t.setAttribute('stroke-width', hour ? 3 : 1);
     $('ticks').appendChild(t);
   }
-  function numbers(kind) {
+  function numbers() {
+    var kind = (document.querySelector('input[name=n]:checked') || { value: 'regular' }).value;
     $('numbers').textContent = '';
+    $('mirror').disabled = kind === 'none';
     if (kind === 'none') return;
     for (var n = 1; n <= 12; n++) {
       var p = point(-n * 30, 80), t = document.createElementNS(NS, 'text');
       t.setAttribute('x', p[0]); t.setAttribute('y', p[1]);
       if (kind === 'roman') t.style.fontSize = '13.5px';
+      // Flip the number where it stands; its place on the dial doesn't change.
+      if ($('mirror').checked) t.setAttribute('transform', 'translate(' + 2 * p[0] + ' 0) scale(-1 1)');
       t.textContent = kind === 'roman' ? ROMAN[n - 1] : n;
       $('numbers').appendChild(t);
     }
@@ -122,9 +129,9 @@ the correct time. Then try it with the numbers off.</p>
     $('now').textContent = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
     setTimeout(tick, 1000 - d.getMilliseconds());
   }
-  $('styles').addEventListener('change', function (e) { numbers(e.target.value); });
+  $('styles').addEventListener('change', numbers);
   $('styles').hidden = false;
-  numbers((document.querySelector('input[name=n]:checked') || { value: 'regular' }).value);
+  numbers();
   tick();
 })();
 </script>
