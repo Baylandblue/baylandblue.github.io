@@ -9,7 +9,7 @@
 <meta property="og:title" content="Reverse Analog Clock Widget">
 <meta property="og:description" content="An analog clock widget that runs backwards and still tells the right time. Coming soon to iPhone, iPad and Android.">
 <meta property="og:url" content="https://baylandblue.com/reverseclock/">
-<meta property="og:image" content="https://baylandblue.com/reverseclock/images/app_icon.png">
+<meta property="og:image" content="https://baylandblue.com/reverseclock/images/feature_graphic.png">
 <link rel="icon" href="images/app_icon.png">
 <link rel="stylesheet" href="../style.css">
 <style>
@@ -24,6 +24,12 @@
   .demo label { padding: 6px 0; cursor: pointer; }
   .demo .mirror { flex-basis: 100%; }
   .demo [hidden] { display: none; }
+  .shots { margin: 24px 0; }
+  .shots img { box-sizing: border-box; border: 1px solid color-mix(in srgb, var(--muted) 35%, transparent); }
+  .video { position: relative; display: block; aspect-ratio: 16 / 9; margin: 20px 0; border-radius: 14px; overflow: hidden; background: #1b2539; }
+  .video img, .video iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .video span { position: absolute; inset: 0; width: 72px; height: 72px; margin: auto; border-radius: 50%; background: rgb(0 0 0 / .7); }
+  .video span::after { content: ""; position: absolute; left: 28px; top: 21px; border: solid transparent; border-width: 15px 0 15px 24px; border-left-color: #fff; }
 </style>
 </head>
 <body>
@@ -64,6 +70,22 @@
 <p>Reverse Analog Clock Widget will put a classic clock on your home screen, with its hands turning
 counterclockwise. The clock above shows the idea, running live on your own time.</p>
 
+<h2>See it run</h2>
+<a class="video" id="video" href="https://youtu.be/jj8LIN0UFos" aria-label="Play the Reverse Analog Clock Widget video (YouTube)">
+  <img src="images/video_poster.jpg" alt="" width="1280" height="720" loading="lazy"><span></span>
+</a>
+
+<h2>A look at the designs</h2>
+<div class="shots" tabindex="0" role="group" aria-label="Pictures of the clock designs">
+  <img src="images/screenshot_1.png" alt="A large brass clock running backwards, with a dark blue and a brown Roman numeral clock below it" width="1080" height="1920" loading="lazy">
+  <img src="images/screenshot_2.png" alt="How to read it: the numbers run counterclockwise, with 3 on the left and 9 on the right. This clock says 10:09" width="1080" height="1920" loading="lazy">
+  <img src="images/screenshot_3.png" alt="The four number choices: regular, Roman numerals, mirror-image and no numbers" width="1080" height="1920" loading="lazy">
+  <img src="images/screenshot_4.png" alt="Six clock designs, from classic brass to a see-through dial" width="1080" height="1920" loading="lazy">
+  <img src="images/screenshot_5.png" alt="The same clock in six sets of colors" width="1080" height="1920" loading="lazy">
+  <img src="images/screenshot_6.png" alt="Tapping the clock shows 10:09 in ordinary digits" width="1080" height="1920" loading="lazy">
+  <img src="images/screenshot_7.png" alt="See-through clocks over a sunset wallpaper" width="1080" height="1920" loading="lazy">
+</div>
+
 <h2>How to read it</h2>
 <p>12 is at the top, as always. From there everything goes the other way: 1, 2 and 3 run down the
 left side, and 9, 10 and 11 come back up the right. Read the hands against the numbers and you have
@@ -87,6 +109,23 @@ the correct time. Then try it with the numbers off.</p>
 <a href="mailto:support@baylandblue.com?subject=Reverse%20Analog%20Clock%20Widget">support@baylandblue.com</a></p>
 <p><a href="privacy.html">Privacy policy</a> · <a href="../terms.html">Terms of service</a></p>
 </main>
+<script>
+// YouTube loads only when the video is asked for. Without this script the link opens YouTube.
+document.getElementById('video').addEventListener('click', function (e) {
+  if (e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  var box = document.createElement('div'), player = document.createElement('iframe');
+  box.className = 'video';
+  player.src = 'https://www.youtube-nocookie.com/embed/jj8LIN0UFos?autoplay=1&rel=0';
+  player.title = 'Reverse Analog Clock Widget video';
+  player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  player.allowFullscreen = true;
+  player.referrerPolicy = 'strict-origin-when-cross-origin';
+  box.appendChild(player);
+  this.replaceWith(box);
+  player.focus();
+});
+</script>
 <script>
 (function () {
   var NS = 'http://www.w3.org/2000/svg';
