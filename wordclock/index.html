@@ -17,8 +17,8 @@
   :root { --accent: #b3261e; }
   @media (prefers-color-scheme: dark) { :root { --accent: #ff8a80; } }
   .demo { margin: 28px 0; }
-  #clock { --lit: #fff; --size: min(27px, 6.9vw); display: grid; grid-template-columns: repeat(12, var(--size)); grid-auto-rows: var(--size);
-    width: max-content; margin: 0 auto 16px; padding: calc(var(--size) * 1.1); border: 2px solid #3a3d42; border-radius: 28px;
+  #clock { --lit: #fff; --face: min(324px, 82.8vw); --size: calc(var(--face) / var(--columns, 12)); display: grid; grid-template-columns: repeat(var(--columns, 12), var(--size)); grid-auto-rows: var(--size);
+    width: max-content; margin: 0 auto 16px; padding: calc(var(--face) * .092); border: 2px solid #3a3d42; border-radius: 28px;
     background: linear-gradient(#1b1d20, #292b2f); }
   #clock i { display: flex; align-items: center; justify-content: center; font: 400 calc(var(--size) * .8 * var(--scale, 1))/1 system-ui, sans-serif;
     color: rgb(255 255 255 / .18); }
@@ -125,6 +125,7 @@ account. The app has no internet access and collects nothing. See the
     clock.lang = code;
     clock.setAttribute('aria-label', 'A grid of letters. The lit ones read: ' + spoken);
     clock.className = $('unused').checked ? '' : 'bare';
+    clock.style.setProperty('--columns', c.rows[0].length);
     clock.style.setProperty('--scale', c.scale);
     clock.style.setProperty('--lit', $('color').value);
     // On red words the reminder is white, as in the app.
