@@ -30,6 +30,10 @@
   .demo label { padding: 6px 0; cursor: pointer; }
   .demo select { font: inherit; padding: 6px 8px; margin-left: 6px; }
   .demo p { text-align: center; margin: 0 0 8px; }
+  .video { position: relative; display: block; aspect-ratio: 16 / 9; margin: 20px 0; border-radius: 14px; overflow: hidden; background: #1a2440; }
+  .video img, .video iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .video span { position: absolute; inset: 0; width: 72px; height: 72px; margin: auto; border-radius: 50%; background: rgb(0 0 0 / .7); }
+  .video span::after { content: ""; position: absolute; left: 28px; top: 21px; border: solid transparent; border-width: 15px 0 15px 24px; border-left-color: #fff; }
 </style>
 </head>
 <body>
@@ -59,6 +63,11 @@
 <p>Word Clock is a home-screen widget with no hands and no numbers. It's a grid of letters, and the
 right ones light up to spell the time. Try it above: the letters are the app's own, running live on
 your own time.</p>
+
+<h2>See it in a minute</h2>
+<a class="video" id="video" href="https://youtu.be/EQvATNHW054" aria-label="Play the Word Clock video (YouTube)">
+  <img src="images/video_poster.jpg" alt="" width="1280" height="720" loading="lazy"><span></span>
+</a>
 
 <h2>How it works</h2>
 <p>The words change every five minutes, and the clock never runs ahead. From 9:55 until 10:00 it
@@ -90,6 +99,23 @@ account. The app has no internet access and collects nothing. See the
 <a href="mailto:support@baylandblue.com?subject=Word%20Clock">support@baylandblue.com</a></p>
 <p><a href="privacy.html">Privacy policy</a> · <a href="../terms.html">Terms of service</a></p>
 </main>
+<script>
+// YouTube loads only when the video is asked for. Without this script the link opens YouTube.
+document.getElementById('video').addEventListener('click', function (e) {
+  if (e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  var box = document.createElement('div'), player = document.createElement('iframe');
+  box.className = 'video';
+  player.src = 'https://www.youtube-nocookie.com/embed/EQvATNHW054?autoplay=1&rel=0';
+  player.title = 'Word Clock video';
+  player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  player.allowFullscreen = true;
+  player.referrerPolicy = 'strict-origin-when-cross-origin';
+  box.appendChild(player);
+  this.replaceWith(box);
+  player.focus();
+});
+</script>
 <script src="clocks.js"></script>
 <script>
 (function () {
