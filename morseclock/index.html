@@ -46,6 +46,10 @@
   .demo [hidden] { display: none; }
   .shots { margin: 24px 0; }
   .shots img { box-sizing: border-box; border: 1px solid color-mix(in srgb, var(--muted) 35%, transparent); }
+  .video { position: relative; display: block; aspect-ratio: 16 / 9; margin: 20px 0; border-radius: 14px; overflow: hidden; background: #1b2539; }
+  .video img, .video iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .video span { position: absolute; inset: 0; width: 72px; height: 72px; margin: auto; border-radius: 50%; background: rgb(0 0 0 / .7); }
+  .video span::after { content: ""; position: absolute; left: 28px; top: 21px; border: solid transparent; border-width: 15px 0 15px 24px; border-left-color: #fff; }
 </style>
 </head>
 <body>
@@ -78,6 +82,11 @@
 <p>Morse Code Clock Widget is a home-screen clock with no hands and no numbers, only Morse code. The
 one above is running live on your own time. Tap it, as you would on your phone, and it plays the time
 while each number lights up. Tap again to stop.</p>
+
+<h2>See and hear it in a minute</h2>
+<a class="video" id="video" href="https://youtu.be/fAb0AyoENTQ" aria-label="Play the Morse Code Clock Widget video (YouTube)">
+  <img src="images/video_poster.jpg" alt="" width="1280" height="720" loading="lazy"><span></span>
+</a>
 
 <h2>A look at the clocks</h2>
 <div class="shots" tabindex="0" role="group" aria-label="Pictures of the clocks and the app">
@@ -124,6 +133,23 @@ subscription and no account. The app has no internet access and collects nothing
 <a href="mailto:support@baylandblue.com?subject=Morse%20Code%20Clock%20Widget">support@baylandblue.com</a></p>
 <p><a href="privacy.html">Privacy policy</a> · <a href="../terms.html">Terms of service</a></p>
 </main>
+<script>
+// YouTube loads only when the video is asked for. Without this script the link opens YouTube.
+document.getElementById('video').addEventListener('click', function (e) {
+  if (e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  var box = document.createElement('div'), player = document.createElement('iframe');
+  box.className = 'video';
+  player.src = 'https://www.youtube-nocookie.com/embed/fAb0AyoENTQ?autoplay=1&rel=0';
+  player.title = 'Morse Code Clock Widget video';
+  player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  player.allowFullscreen = true;
+  player.referrerPolicy = 'strict-origin-when-cross-origin';
+  box.appendChild(player);
+  this.replaceWith(box);
+  player.focus();
+});
+</script>
 <script>
 (function () {
   var CODE = ['-----', '.----', '..---', '...--', '....-', '.....', '-....', '--...', '---..', '----.'];
