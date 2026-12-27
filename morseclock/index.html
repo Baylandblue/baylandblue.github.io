@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://baylandblue.com/morseclock/">
+<title>Morse Code Clock Widget</title>
+<meta name="description" content="Morse Code Clock Widget: the time or date in dots and dashes on your home screen. Tap it to hear it in Morse code. Nine faces, four sounds, no ads. Coming soon to Android.">
+<meta property="og:title" content="Morse Code Clock Widget">
+<meta property="og:description" content="The time in dots and dashes on your home screen. Tap it to hear it in Morse code. Coming soon to Android.">
+<meta property="og:url" content="https://baylandblue.com/morseclock/">
+<meta property="og:image" content="https://baylandblue.com/morseclock/images/feature_graphic.png">
+<link rel="icon" href="images/app_icon.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Morse Code Clock Widget",
+  "operatingSystem": "Android",
+  "applicationCategory": "LifestyleApplication",
+  "description": "A home-screen clock widget that shows the time or date in Morse code, and plays it when you tap it.",
+  "url": "https://baylandblue.com/morseclock/",
+  "image": "https://baylandblue.com/morseclock/images/app_icon.png",
+  "publisher": { "@type": "Organization", "name": "Bayland Blue LLC", "url": "https://baylandblue.com/" }
+}
+</script>
+<style>
+  /* This page's palette: the Signal Lamp face's warm light. */
+  :root { --accent: #7a5200; --lamp: #fff1d0; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #f0c75e; } }
+  .demo { margin: 28px 0; text-align: center; }
+  #clock { --u: min(15px, 3.9vw); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 1.5);
+    width: calc(var(--u) * 24); min-height: calc(var(--u) * 15); margin: 0 auto 14px; padding: calc(var(--u) * 1.8) var(--u);
+    border: 2px solid #3a3d42; border-radius: 28px; background: linear-gradient(#1b1d20, #292b2f); color: var(--lamp); font: inherit; cursor: pointer; }
+  #clock:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  #clock .char { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * .7); transition: opacity .08s; }
+  #clock .minutes { margin-top: calc(var(--u) * 1.1); }
+  #clock i { width: calc(var(--u) * 1.15); height: calc(var(--u) * 1.15); border-radius: 99px; background: var(--lamp); box-shadow: 0 0 calc(var(--u) * .7) rgb(255 241 208 / .55); }
+  #clock i.dash { width: calc(var(--u) * 3.1); }
+  #clock b { width: calc(var(--u) * 1.6); font-size: calc(var(--u) * 1.5); line-height: 1; }
+  #clock.playing .char:not(.on) { opacity: .28; }
+  .demo p { margin: 0 0 8px; }
+  .demo form { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; }
+  .demo label { padding: 6px 0; cursor: pointer; }
+  .demo [hidden] { display: none; }
+  .shots { margin: 24px 0; }
+  .shots img { box-sizing: border-box; border: 1px solid color-mix(in srgb, var(--muted) 35%, transparent); }
+</style>
+</head>
+<body>
+<main>
+<p class="crumb"><a href="../"><img src="../images/bayland_blue_icon_48.png" alt="" width="24" height="24">Bayland Blue LLC</a></p>
+
+<div class="hero">
+  <img src="images/app_icon.png" alt="Morse Code Clock Widget app icon" width="112" height="112">
+  <div>
+    <h1>Morse Code Clock Widget</h1>
+    <p class="meta">The time in dots and dashes, on your home screen. Tap it to hear it.</p>
+    <p><span class="tag">Coming soon to Android</span></p>
+  </div>
+</div>
+
+<div class="demo">
+  <button type="button" id="clock" aria-label="10:42 in Morse code">
+    <span class="char"><i></i><i class="dash"></i><i class="dash"></i><i class="dash"></i><i class="dash"></i></span>
+    <span class="char"><i class="dash"></i><i class="dash"></i><i class="dash"></i><i class="dash"></i><i class="dash"></i></span>
+    <span class="char minutes"><i></i><i></i><i></i><i></i><i class="dash"></i></span>
+    <span class="char"><i></i><i></i><i class="dash"></i><i class="dash"></i><i class="dash"></i></span>
+  </button>
+  <p id="now" hidden></p>
+  <form id="options" hidden>
+    <label><input type="checkbox" id="plain"> Show plain numbers</label>
+    <label><input type="checkbox" id="day"> 24-hour</label>
+  </form>
+</div>
+
+<p>Morse Code Clock Widget is a home-screen clock with no hands and no numbers, only Morse code. The
+one above is running live on your own time. Tap it, as you would on your phone, and it plays the time
+while each number lights up. Tap again to stop.</p>
+
+<h2>A look at the clocks</h2>
+<div class="shots" tabindex="0" role="group" aria-label="Pictures of the clocks and the app">
+  <img src="images/screenshot_1.png" alt="The time in Morse code on a dark clock with glowing marks, and on a brass and walnut one" width="1080" height="1920" loading="lazy">
+  <img src="images/screenshot_2.png" alt="Tap it to hear it: each number lights up as it sounds" width="1080" height="1920" loading="lazy">
+  <img src="images/screenshot_3.png" alt="The nine faces, from brass key to neon tube" width="1080" height="1920" loading="lazy">
+  <img src="images/screenshot_4.png" alt="Three clocks: one with the time, one with the date and one with both" width="1080" height="1920" loading="lazy">
+  <img src="images/screenshot_5.png" alt="Clocks with plain letters and numbers beside the code" width="1080" height="1920" loading="lazy">
+  <img src="images/screenshot_6.png" alt="The same clock in eight colors, with round, square and outline marks" width="1080" height="1920" loading="lazy">
+  <img src="images/screenshot_7.png" alt="The Learn the code page, with every number and its Morse code" width="1080" height="1920" loading="lazy">
+  <img src="images/screenshot_8.png" alt="The setup screen, with a preview of the clock above the choices" width="1080" height="1920" loading="lazy">
+</div>
+
+<h2>How to read it</h2>
+<p>Every number is five marks: a dot is short, a dash is three times as long. 1 to 5 begin with that
+many dots, and dashes fill the rest. 6 to 9 begin with dashes, one more each time, and dots fill the
+rest. 0 is all dashes.</p>
+
+<h2>What it does</h2>
+<ul>
+  <li><strong>Time, date or both,</strong> in 12-hour or 24-hour time, with the month or the day
+      first</li>
+  <li><strong>Four sounds:</strong> a pure tone, a shortwave radio, a buzzer or telegraph clicks, from
+      5 to 30 words per minute and 400 to 1000 Hz</li>
+  <li><strong>Nine faces and eight colors,</strong> with round, square or outline marks in three
+      sizes, on a solid or see-through background</li>
+  <li><strong>Still learning?</strong> Show plain letters and numbers beside the code, or open the
+      Learn the code page and tap any letter or number to hear it</li>
+  <li><strong>Your choice of tap:</strong> play the clock, open the code page, or do nothing</li>
+  <li><strong>As many clocks as you like,</strong> each with its own look and at any size</li>
+</ul>
+
+<h2>Coming soon to Android</h2>
+<p>Morse Code Clock Widget is on its way to Google Play, for phones and tablets with Android 12 or
+later.</p>
+
+<h2>One purchase, nothing else</h2>
+<p>Morse Code Clock Widget will be a one-time paid download: no ads, no in-app purchases, no
+subscription and no account. The app has no internet access and collects nothing. See the
+<a href="privacy.html">privacy policy</a>.</p>
+
+<h2>Support</h2>
+<p>Questions or ideas:
+<a href="mailto:support@baylandblue.com?subject=Morse%20Code%20Clock%20Widget">support@baylandblue.com</a></p>
+<p><a href="privacy.html">Privacy policy</a> · <a href="../terms.html">Terms of service</a></p>
+</main>
+<script>
+(function () {
+  var CODE = ['-----', '.----', '..---', '...--', '....-', '.....', '-....', '--...', '---..', '----.'];
+  var DOT = 0.08, PITCH = 600;   // 15 words per minute, the app's own defaults
+  var $ = function (id) { return document.getElementById(id); };
+  var clock = $('clock'), audio, playing, timer;
+
+  // Hours without a leading zero in 12-hour time, as in the app.
+  function digits() {
+    var d = new Date(), h = d.getHours(), day = $('day').checked;
+    var hours = day ? String(h).padStart(2, '0') : String(h % 12 || 12);
+    return { text: hours + String(d.getMinutes()).padStart(2, '0'), hours: hours.length,
+      said: d.toLocaleTimeString('en-US', { hour: day ? '2-digit' : 'numeric', minute: '2-digit', hourCycle: day ? 'h23' : 'h12' }) };
+  }
+  function draw() {
+    clearTimeout(timer);
+    timer = setTimeout(draw, 60000 - Date.now() % 60000 + 20);
+    if (playing) return;   // it redraws when the sound ends
+    var t = digits();
+    clock.textContent = '';
+    t.text.split('').forEach(function (c, i) {
+      var row = document.createElement('span');
+      row.className = i === t.hours ? 'char minutes' : 'char';
+      if ($('plain').checked) row.appendChild(document.createElement('b')).textContent = c;
+      CODE[c].split('').forEach(function (m) { row.appendChild(document.createElement('i')).className = m === '-' ? 'dash' : ''; });
+      clock.appendChild(row);
+    });
+    clock.setAttribute('aria-label', t.said + ' in Morse code. Tap to hear it');
+    $('now').textContent = "It's " + t.said + '. Tap the clock to hear it.';
+  }
+  function stop() {
+    if (!playing) return;
+    playing.timers.forEach(clearTimeout);
+    try { playing.tone.stop(); } catch (e) {}
+    playing.tone.disconnect();
+    playing = null;
+    clock.classList.remove('playing');
+    draw();
+  }
+  function play() {
+    var Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    draw();
+    audio = audio || new Audio();
+    audio.resume();
+    var t = digits(), tone = audio.createOscillator(), gain = audio.createGain();
+    var start = audio.currentTime + 0.1, at = 0, timers = [];
+    tone.frequency.value = PITCH;
+    gain.gain.value = 0;
+    tone.connect(gain).connect(audio.destination);
+    var rows = clock.children;
+    t.text.split('').forEach(function (c, i) {
+      if (i) at += i === t.hours ? 7 : 3;
+      timers.push(setTimeout(function () {
+        for (var r = 0; r < rows.length; r++) rows[r].classList.toggle('on', r === i);
+      }, i ? 100 + at * DOT * 1000 : 0));
+      CODE[c].split('').forEach(function (m, k) {
+        if (k) at += 1;
+        var on = start + at * DOT, off = on + (m === '-' ? 3 : 1) * DOT;
+        gain.gain.setValueAtTime(0, on);
+        gain.gain.linearRampToValueAtTime(0.4, on + 0.005);
+        gain.gain.setValueAtTime(0.4, off - 0.005);
+        gain.gain.linearRampToValueAtTime(0, off);
+        at += m === '-' ? 3 : 1;
+      });
+    });
+    timers.push(setTimeout(stop, 250 + at * DOT * 1000));
+    tone.start();
+    playing = { tone: tone, timers: timers };
+    clock.classList.add('playing');
+  }
+  clock.addEventListener('click', function () { if (playing) stop(); else play(); });
+  $('options').addEventListener('change', function () { stop(); draw(); });
+  $('options').addEventListener('submit', function (e) { e.preventDefault(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else draw(); });
+  $('options').hidden = $('now').hidden = false;
+  draw();
+})();
+</script>
+</body>
+</html>
