@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://baylandblue.com/morseclock/">
 <title>Morse Code Clock Widget</title>
-<meta name="description" content="Morse Code Clock Widget: the time or date in dots and dashes on your home screen. Tap it to hear it in Morse code. Nine faces, four sounds, no ads. Coming soon to Android.">
+<meta name="description" content="Morse Code Clock Widget: the time or date in dots and dashes on your home screen. Tap it to hear it in Morse code. Nine faces, four sounds, no ads. Coming soon to the App Store and Google Play.">
 <meta property="og:title" content="Morse Code Clock Widget">
-<meta property="og:description" content="The time in dots and dashes on your home screen. Tap it to hear it in Morse code. Coming soon to Android.">
+<meta property="og:description" content="The time in dots and dashes on your home screen. Tap it to hear it in Morse code. Coming soon to the App Store and Google Play.">
 <meta property="og:url" content="https://baylandblue.com/morseclock/">
 <meta property="og:image" content="https://baylandblue.com/morseclock/images/feature_graphic.png">
 <link rel="icon" href="images/app_icon.png">
@@ -17,7 +17,7 @@
   "@context": "https://schema.org",
   "@type": "MobileApplication",
   "name": "Morse Code Clock Widget",
-  "operatingSystem": "Android",
+  "operatingSystem": "Android, iOS",
   "applicationCategory": "LifestyleApplication",
   "description": "A home-screen clock widget that shows the time or date in Morse code, and plays it when you tap it.",
   "url": "https://baylandblue.com/morseclock/",
@@ -61,7 +61,7 @@
   <div>
     <h1>Morse Code Clock Widget</h1>
     <p class="meta">The time in dots and dashes, on your home screen. Tap it to hear it.</p>
-    <p><span class="tag">Coming soon to Android</span></p>
+    <p><span class="tag">Coming soon to the App Store and Google Play</span></p>
   </div>
 </div>
 
@@ -84,7 +84,12 @@ one above is running live on your own time. Tap it, as you would on your phone, 
 while each number lights up. Tap again to stop.</p>
 
 <h2>See and hear it in a minute</h2>
-<a class="video" id="video" href="https://youtu.be/fAb0AyoENTQ" aria-label="Play the Morse Code Clock Widget video (YouTube)">
+<h3>iPhone and iPad</h3>
+<a class="video" href="https://youtu.be/tUCCG92b_74" aria-label="Play the iPhone and iPad video (YouTube)">
+  <img src="images/video_poster_iphone.jpg" alt="" width="1280" height="720" loading="lazy"><span></span>
+</a>
+<h3>Android</h3>
+<a class="video" href="https://youtu.be/fAb0AyoENTQ" aria-label="Play the Android video (YouTube)">
   <img src="images/video_poster.jpg" alt="" width="1280" height="720" loading="lazy"><span></span>
 </a>
 
@@ -112,20 +117,21 @@ rest. 0 is all dashes.</p>
   <li><strong>Four sounds:</strong> a pure tone, a shortwave radio, a buzzer or telegraph clicks, from
       5 to 30 words per minute and 400 to 1000 Hz</li>
   <li><strong>Nine faces and eight colors,</strong> with round, square or outline marks in three
-      sizes, on a solid or see-through background</li>
+      sizes, on a solid background or, on Android, a see-through one</li>
   <li><strong>Still learning?</strong> Show plain letters and numbers beside the code, or open the
       Learn the code page and tap any letter or number to hear it</li>
   <li><strong>Your choice of tap:</strong> play the clock, open the code page, or do nothing</li>
+  <li><strong>On your iPhone's Lock Screen too,</strong> with the time in dots and dashes</li>
   <li><strong>As many clocks as you like,</strong> each with its own look and at any size</li>
 </ul>
 
-<h2>Coming soon to Android</h2>
-<p>Morse Code Clock Widget is on its way to Google Play, for phones and tablets with Android 12 or
-later.</p>
+<h2>Coming soon to the App Store and Google Play</h2>
+<p>Morse Code Clock Widget is on its way to the App Store, for iPhone and iPad with iOS 17 or later,
+and to Google Play, for phones and tablets with Android 12 or later.</p>
 
 <h2>One purchase, nothing else</h2>
 <p>Morse Code Clock Widget will be a one-time paid download: no ads, no in-app purchases, no
-subscription and no account. The app has no internet access and collects nothing. See the
+subscription and no account. The app doesn't use the internet and collects nothing. See the
 <a href="privacy.html">privacy policy</a>.</p>
 
 <h2>Support</h2>
@@ -135,12 +141,12 @@ subscription and no account. The app has no internet access and collects nothing
 </main>
 <script>
 // YouTube loads only when the video is asked for. Without this script the link opens YouTube.
-document.getElementById('video').addEventListener('click', function (e) {
+document.querySelectorAll('a.video').forEach(function (a) { a.addEventListener('click', function (e) {
   if (e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault();
   var box = document.createElement('div'), player = document.createElement('iframe');
   box.className = 'video';
-  player.src = 'https://www.youtube-nocookie.com/embed/fAb0AyoENTQ?autoplay=1&rel=0';
+  player.src = 'https://www.youtube-nocookie.com/embed/' + this.href.split('/').pop() + '?autoplay=1&rel=0';
   player.title = 'Morse Code Clock Widget video';
   player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   player.allowFullscreen = true;
@@ -148,7 +154,7 @@ document.getElementById('video').addEventListener('click', function (e) {
   box.appendChild(player);
   this.replaceWith(box);
   player.focus();
-});
+}); });
 </script>
 <script>
 (function () {
