@@ -76,13 +76,16 @@ Google account.</p>
 <p>The app's use of information received from Google APIs adheres to the
 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services
 User Data Policy</a>, including its Limited Use requirements. That information is used only to show
-you your own apps' status, figures and reviews, to send the replies you write, and to back up and
-restore your settings. It is not used for ads, not sold, not used to train AI models, and not
-shared with anyone. No one at Bayland Blue LLC can read it.</p>
+you your own apps' status, figures and reviews, to translate reviews and draft replies on your device, to
+send the replies you write, and to back up and restore your settings. It is not used for ads, not sold and
+not used to train AI models. We don't share it with anyone, and no one at Bayland Blue LLC can read it.
+Translation and drafts use Google's software on your device, which reports only technical data to Google,
+such as the language and length of a text: see <a href="#translating">Translating reviews</a> and
+<a href="#drafting">Drafting replies with AI</a>. Nothing from your Google Drive is used for either.</p>
 <p>You can remove the app's access at any time in your
 <a href="https://myaccount.google.com/permissions">Google account</a>.</p>
 
-<h2>Information stored on your device</h2>
+<h2>How your data is stored and protected</h2>
 <ul>
   <li><strong>Keys and sign-in details</strong> are kept in encrypted storage on your device. They
       are sent only to the service they belong to.</li>
@@ -91,7 +94,11 @@ shared with anyone. No one at Bayland Blue LLC can read it.</p>
       the name the reviewer chose to show on the store.</li>
   <li><strong>Your settings</strong>, such as which apps to show, are kept there too.</li>
 </ul>
-<p>The app's data is left out of Android's own device backup.</p>
+<p>The app connects to every service over HTTPS, so your sign-ins, keys and data are encrypted on the way.
+Other apps can't open its private storage. The app's data is left out of Android's own device backup.</p>
+<p><strong>How long it is kept:</strong> what the app has read from a service, information from Google included,
+stays on your device until you disconnect that service or uninstall the app. Bayland Blue LLC keeps no copy. See
+<a href="#deleting">Deleting your data</a>.</p>
 
 <h2>Other requests the app makes</h2>
 <ul>
@@ -115,7 +122,7 @@ keys, figures or reviews.</p>
 off stops new backups. Backups already in your Drive stay there until you remove them: in Google
 Drive on the web, open Settings → Manage apps, find the app and choose Delete hidden app data.</p>
 
-<h2>Translating reviews</h2>
+<h2 id="translating">Translating reviews</h2>
 <p>The app uses ML Kit, software by Google, to recognize the language of reviews and replies and to
 translate them. This happens on your device: the text is not sent to Google or to us for it. When you ask for
 a translation from or to a language for the first time, the app downloads that language from Google.</p>
@@ -128,7 +135,7 @@ Blue LLC does not receive this data. See <a href="https://developers.google.com/
 ML Kit collects</a> and <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
 <p>Google Play may also send its own translation of a review along with the review.</p>
 
-<h2>Drafting replies with AI</h2>
+<h2 id="drafting">Drafting replies with AI</h2>
 <p>Some phones have an AI model by Google, Gemini Nano, built in. On those, the app can draft a reply to a
 review when you tap Draft with AI. The model gets the app's name, the review's text and stars, and what you've
 typed in the reply. This happens on your device: none of it is sent to Google or to us for it. If the model
@@ -162,7 +169,7 @@ your clipboard and opens your email app with it in a message to Bayland Blue LLC
 it first. It is sent only if you send that email, and then we receive the log and your email
 address. We use bug reports only to find and fix problems, and we delete one when you ask.</p>
 
-<h2>Deleting your data</h2>
+<h2 id="deleting">Deleting your data</h2>
 <ul>
   <li><strong>One service:</strong> open it in Settings and choose Disconnect. The app deletes its
       key or sign-in details and everything it read from that service.</li>

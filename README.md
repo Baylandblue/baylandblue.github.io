@@ -17,6 +17,8 @@ and everything here is public, this file included. Company rules: `app_standards
 2. Write its `privacy.html` from what the app and its SDKs really do.
 3. Add a card to the home page, and the new pages to `sitemap.xml`.
 4. Until it's out, say "Coming soon to …" with only the platforms that are planned next.
+   Not on Devglance's page while Google reviews its sign-in: Google rejects "coming soon" pages, and wants the
+   heading to be the app name on its sign-in screen, "Devglance".
 
 ## When an app goes live on a store
 - Add the store's button to the app's page.
