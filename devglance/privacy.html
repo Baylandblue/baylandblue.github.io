@@ -31,6 +31,8 @@ information the app uses, where it goes, and the choices you have.</p>
   <li>Google Play handles purchases. The app never sees your payment details.</li>
   <li>Reviews in other languages are translated on your device. Google's translation software in the
       app sends Google technical data about its own use, but never the text.</li>
+  <li>On phones that have Google's AI model, the app can draft a reply to a review. That happens on your
+      device too, and only when you ask for it.</li>
   <li>The app has no ads, and we added no analytics of our own. Bayland Blue LLC does not collect,
       receive or sell your data, except a bug report you choose to email us yourself.</li>
 </ul>
@@ -125,6 +127,15 @@ not pass it on to third parties. This also happens when the app only checks whic
 Blue LLC does not receive this data. See <a href="https://developers.google.com/ml-kit/android-data-disclosure">what
 ML Kit collects</a> and <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
 <p>Google Play may also send its own translation of a review along with the review.</p>
+
+<h2>Drafting replies with AI</h2>
+<p>Some phones have an AI model by Google, Gemini Nano, built in. On those, the app can draft a reply to a
+review when you tap Draft with AI. The model gets the app's name, the review's text and stars, and what you've
+typed in the reply. This happens on your device: none of it is sent to Google or to us for it. If the model
+isn't on your phone yet, it's downloaded from Google the first time. Nothing is posted until you send it.</p>
+<p>The app uses ML Kit for this as well, which sends Google the same kinds of technical data as described
+above, including device or other identifiers and the size of what goes in and comes out, but not the text. This
+can also happen when you open a reply, because the app then checks whether your phone has the model.</p>
 
 <h2>Buying Devglance Pro</h2>
 <p>Purchases are made through Google Play, which handles the payment under
