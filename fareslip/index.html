@@ -46,6 +46,10 @@
   .plans { width: 100%; border-collapse: collapse; }
   .plans th, .plans td { padding: 8px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid color-mix(in srgb, var(--muted) 30%, transparent); }
   .hero .tag { margin-left: 0; font-size: 0.95em; padding: 4px 14px; }
+  .video { position: relative; display: block; aspect-ratio: 16 / 9; margin: 20px 0; border-radius: 14px; overflow: hidden; background: #0a4a4c; }
+  .video img, .video iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .video span { position: absolute; inset: 0; width: 72px; height: 72px; margin: auto; border-radius: 50%; background: rgb(0 0 0 / .7); }
+  .video span::after { content: ""; position: absolute; left: 28px; top: 21px; border: solid transparent; border-width: 15px 0 15px 24px; border-left-color: #fff; }
 </style>
 </head>
 <body>
@@ -81,7 +85,9 @@ history, user manuals and warranties, or a list of your medicines made from thei
   <img src="images/screenshot_8.png" alt="Starting a project: a trip, medical, taxes and other kinds to choose from" width="660" height="1434" loading="lazy">
 </div>
 
-<video class="banner" src="video.mp4" poster="images/video_poster.jpg" controls playsinline preload="none" width="1920" height="1080" style="width: 100%; height: auto" aria-label="Fareslip in 55 seconds, with captions and no sound: scanning a receipt, the trip day by day, the PDF report, and a list of medicines from a label"></video>
+<a class="video" id="video" href="https://youtu.be/INwMKjbBl_c" aria-label="Play the Fareslip video (YouTube): 55 seconds, with captions and no sound">
+  <img src="images/video_poster.jpg" alt="" width="1920" height="1080" loading="lazy"><span></span>
+</a>
 
 <h2>What it does</h2>
 <ul>
@@ -167,5 +173,22 @@ yourself.</p>
 <a href="mailto:support@baylandblue.com?subject=Fareslip">support@baylandblue.com</a></p>
 <p><a href="privacy.html">Privacy policy</a> · <a href="../terms.html">Terms of service</a></p>
 </main>
+<script>
+// YouTube loads only when the video is asked for. Without this script the link opens YouTube.
+document.getElementById('video').addEventListener('click', function (e) {
+  if (e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  var box = document.createElement('div'), player = document.createElement('iframe');
+  box.className = 'video';
+  player.src = 'https://www.youtube-nocookie.com/embed/INwMKjbBl_c?autoplay=1&rel=0';
+  player.title = 'Fareslip video';
+  player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  player.allowFullscreen = true;
+  player.referrerPolicy = 'strict-origin-when-cross-origin';
+  box.appendChild(player);
+  this.replaceWith(box);
+  player.focus();
+});
+</script>
 </body>
 </html>
