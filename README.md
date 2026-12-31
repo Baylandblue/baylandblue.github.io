@@ -21,8 +21,9 @@ and everything here is public, this file included. Company rules: `app_standards
    heading to be the app name on its sign-in screen, "Devglance".
 
 ## When an app goes live on a store
-- Add the store's button to the app's page.
-- Change "Coming soon" everywhere it stands: the page's text, tag, description and `og:description`, and the home page's card.
+- Add the store's button to the app's page, and its badge to the home page's card. The cards show only the stores an app is
+  on; prices and "coming soon" are for the app's own page.
+- Change "Coming soon" everywhere it stands: the page's text, tag, description and `og:description`.
 - The other store, if it's still to come: "On the App Store; coming soon to Android."
 
 ## When an app changes
