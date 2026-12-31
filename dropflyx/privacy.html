@@ -21,7 +21,7 @@ you have.</p>
 <h2>The short version</h2>
 <ul>
   <li>The app has no accounts of its own. Your logins, drafts and list of posts are stored on your phone.</li>
-  <li>Your video and caption go to the platforms you choose, when you press Post.</li>
+  <li>Your video and caption go to the platforms you choose, when you press Post or at the time you schedule.</li>
   <li>For Instagram, a temporary copy of the video is kept online until it is posted.</li>
   <li>We run a small server that helps with signing in and with that temporary copy. It has no database, and does not
       store your logins.</li>
@@ -50,6 +50,17 @@ your account allows.</p>
       storage run for us by Cloudflare, at a private link that expires. The app deletes the copy after posting. If that fails, for
       example because the app was closed, it is removed automatically, normally within two days.</li>
 </ul>
+<h3>Scheduled posts</h3>
+<p>A post you schedule waits on your phone, not on our server, and is sent at the time you chose. The one exception is
+on iPhone: a public YouTube video is uploaded to YouTube ahead of time as a private video, and YouTube makes it public at
+the time you chose.</p>
+
+<h3>Choosing a video from Instagram</h3>
+<p>If you open this screen, the app asks Instagram for the videos on your account, with their captions, dates and cover
+pictures, so you can pick one. The one you pick is downloaded straight to your phone. None of this passes through our
+server.</p>
+
+<h3>The platforms' own policies</h3>
 <p>Each platform handles what you post under its own policy:
 <a href="https://policies.google.com/privacy">Google (YouTube)</a>,
 <a href="https://privacycenter.instagram.com/policy">Instagram</a> and
@@ -62,8 +73,12 @@ your account allows.</p>
 <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 <p>The app asks Google for permission to upload YouTube videos, and for your basic account details. It uses the permission
 only to upload the videos you choose, and your account ID and email address only to know and show which account is
-connected. It keeps the ID, the email address and the link to each video it posted on your phone. We do not receive any of them,
-and do not share them with anyone.</p>
+connected.</p>
+<p><strong>Playlists:</strong> if you choose to put videos in a playlist, the app also asks for permission to manage your YouTube account,
+because Google offers no smaller permission for this. The app uses it only to list your playlists and to add the videos you
+post to the one you choose. If you never open the playlist choice, the app does not ask for it.</p>
+<p>The app keeps your account ID, your email address, the playlist you chose and the link to each video it posted on your
+phone. We do not receive any of them, and do not share them with anyone.</p>
 <p>The app's use of information received from Google APIs adheres to the
 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
 including its Limited Use requirements. The information is not used for ads, not sold and not used to train AI models.</p>
@@ -72,7 +87,7 @@ including its Limited Use requirements. The information is not used for ads, not
 
 <h2>What stays on your phone</h2>
 <ul>
-  <li><strong>Your draft and your list of posts</strong>, with captions, choices, results and links.</li>
+  <li><strong>Your draft, your scheduled posts and your list of posts</strong>, with their videos, captions, choices, results and links.</li>
   <li><strong>Copies of posted videos</strong>, for up to 30 days and up to 1 GB in total, so you can post one again.
       You can delete them in Settings.</li>
   <li><strong>Notes for bug reports:</strong> see <a href="#bugs">below</a>.</li>
