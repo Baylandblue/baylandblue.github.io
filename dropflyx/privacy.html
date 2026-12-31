@@ -22,8 +22,9 @@ you have.</p>
 <ul>
   <li>The app has no accounts of its own. Your logins, drafts and list of posts are stored on your phone.</li>
   <li>Your video and caption go to the platforms you choose, when you press Post.</li>
-  <li>We run a small server that helps with signing in. It has no database, does not store your logins, and never
-      receives your videos.</li>
+  <li>For Instagram, a temporary copy of the video is kept online until it is posted.</li>
+  <li>We run a small server that helps with signing in and with that temporary copy. It has no database, and does not
+      store your logins.</li>
   <li>The app has no ads and no analytics, and we do not sell your data.</li>
 </ul>
 
@@ -44,13 +45,16 @@ your account allows.</p>
 <ul>
   <li><strong>What is sent:</strong> the video, its caption or title, and your choices, such as who can see it. They go
       only to the platforms you picked for that post.</li>
-  <li><strong>How it is sent:</strong> the video goes straight from your phone to each platform. We do not receive or keep a
-      copy.</li>
+  <li><strong>YouTube and TikTok:</strong> the video goes straight from your phone to the platform.</li>
+  <li><strong>Instagram:</strong> Instagram has to fetch the video from a web address, so the app first uploads a copy to
+      storage run for us by Cloudflare, at a private link that expires. The app deletes the copy after posting. If that fails, for
+      example because the app was closed, it is removed automatically, normally within two days.</li>
 </ul>
 <p>Each platform handles what you post under its own policy:
 <a href="https://policies.google.com/privacy">Google (YouTube)</a>,
 <a href="https://privacycenter.instagram.com/policy">Instagram</a> and
-<a href="https://www.tiktok.com/legal/privacy-policy">TikTok</a>.</p>
+<a href="https://www.tiktok.com/legal/privacy-policy">TikTok</a>. Cloudflare's is
+<a href="https://www.cloudflare.com/privacypolicy/">here</a>.</p>
 
 <h2 id="google">YouTube and Google data</h2>
 <p>The app uses YouTube API Services. By using it with YouTube you agree to the
@@ -79,7 +83,7 @@ including its Limited Use requirements. The information is not used for ads, not
 <p>To check that requests come from the real app, our server uses Google Play Integrity on Android and App Attest on
 iPhone. Google or Apple confirms that the app and phone are genuine, and handles that check under its own policy. Like any
 server, ours sees your IP address. It uses it briefly to limit abuse, and does not keep a record of it. The server
-runs on Cloudflare (<a href="https://www.cloudflare.com/privacypolicy/">its privacy policy</a>).</p>
+runs on Cloudflare.</p>
 
 <h2>Purchases</h2>
 <p>If the app offers a purchase, Google Play or the App Store handles the payment. The app asks the store whether you have bought it and
@@ -111,7 +115,7 @@ delete it when you ask.</p>
 not knowingly collect personal information from children.</p>
 
 <h2>Your rights</h2>
-<p>Bayland Blue LLC does not hold personal data about you, apart from order records
+<p>Bayland Blue LLC does not hold personal data about you, apart from an Instagram video while it is being posted, order records
 in the stores and any email you send us, which we delete on request. Your other data in the app is on your phone,
 under your control.</p>
 
